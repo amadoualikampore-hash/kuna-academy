@@ -3,586 +3,562 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KUNA Academy — Kamporito USDT Niger Academy</title>
+  <title>KUNA — Kamporito USDT Niger Academy</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0b172a" />
   <style>
     :root {
-      --bg: #0b1120;
-      --card: #111827;
-      --card-2: #1e293b;
-      --gold: #f5c542;
-      --gold-dark: #d4a017;
+      --navy: #0b172a;
+      --navy-2: #132544;
+      --gold: #d4af37;
+      --gold-light: #f3d778;
+      --green: #0d9458;
+      --orange: #e06d1b;
+      --bg: #070f1c;
+      --card: #101f38;
       --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: #2b3a55;
-      --ok: #22c55e;
-      --danger: #ef4444;
+      --muted: #9fb0c9;
+      --border: rgba(212, 175, 55, 0.28);
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: linear-gradient(180deg, var(--bg), var(--navy));
       color: var(--text);
-      line-height: 1.5;
-      padding-bottom: 40px;
+      min-height: 100vh;
     }
-
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 16px;
-    }
-
     header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(11, 23, 42, 0.95);
       border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .logo-badge {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #1e293b, #0f172a);
-      border: 2px solid var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      color: var(--gold);
-      font-size: 14px;
-    }
-
-    .brand h1 { font-size: 1.15rem; color: var(--gold); }
-    .brand p { font-size: 0.8rem; color: var(--muted); }
-
-    select, input, textarea {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 10px;
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); }
+    .brand-title { font-weight: 700; color: var(--gold-light); font-size: 0.95rem; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    select, input, textarea, button {
+      font: inherit;
+      border-radius: 8px;
       border: 1px solid var(--border);
-      background: var(--card-2);
+      padding: 8px 12px;
+      background: var(--card);
       color: var(--text);
-      font-size: 0.95rem;
-      outline: none;
     }
-
-    #langSelect {
-      width: auto;
-      min-width: 140px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+    button { cursor: pointer; font-weight: 600; }
+    button.primary { background: var(--gold); color: #0b172a; border: none; }
+    button.accent { background: var(--green); color: #fff; border: none; }
+    button.ghost { background: transparent; }
+    main { max-width: 1060px; margin: 0 auto; padding: 18px 16px 64px; }
+    .flag-bar { height: 5px; display: grid; grid-template-columns: repeat(3, 1fr); }
+    .flag-bar span:nth-child(1) { background: var(--orange); }
+    .flag-bar span:nth-child(2) { background: #fff; }
+    .flag-bar span:nth-child(3) { background: var(--green); }
+    .hero {
+      display: grid; grid-template-columns: 1fr; gap: 16px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
       margin-bottom: 18px;
     }
-
-    .tab-btn {
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .tab-btn.active {
-      background: var(--gold);
-      color: #0b1120;
-      border-color: var(--gold);
-    }
-
-    .panel {
-      display: none;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 16px;
-    }
-
+    @media (min-width: 760px) { .hero { grid-template-columns: 1.2fr 1fr; align-items: center; } }
+    .hero img { width: 100%; max-height: 300px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tab.active { background: var(--gold); color: #0b172a; border: none; }
+    .panel { display: none; }
     .panel.active { display: block; }
-
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+    }
     .badge {
-      display: inline-block;
-      background: rgba(245, 197, 66, 0.15);
-      color: var(--gold);
-      border: 1px solid rgba(245, 197, 66, 0.4);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 12px;
+      display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 0.78rem;
+      background: rgba(212, 175, 55, 0.16); color: var(--gold-light); margin-bottom: 8px;
     }
-
-    h2 { font-size: 1.35rem; margin-bottom: 12px; }
-    h3 { font-size: 1.05rem; margin: 14px 0 8px; color: var(--gold); }
-
-    .field { margin-bottom: 12px; }
-    .field label {
-      display: block;
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 11px 16px;
-      border-radius: 10px;
-      border: none;
-      background: var(--gold);
-      color: #0b1120;
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-      width: 100%;
-    }
-
-    .btn-secondary {
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-sm {
-      width: auto;
-      padding: 7px 12px;
-      font-size: 0.82rem;
-    }
-
-    .pay-box {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-
-    .addr-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      margin-top: 6px;
-    }
-
-    .addr-code {
-      font-family: monospace;
-      font-size: 0.82rem;
-      background: #0b1120;
-      padding: 8px 10px;
-      border-radius: 8px;
-      word-break: break-all;
-      flex: 1;
-      border: 1px solid var(--border);
-    }
-
-    .grid-modules {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-      gap: 10px;
-    }
-
-    .module-card {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-    }
-
-    .module-card .num {
-      font-size: 0.75rem;
-      color: var(--gold);
-      font-weight: 700;
-    }
-
-    .module-card .title {
-      font-weight: 700;
-      margin: 4px 0 8px;
-      font-size: 0.95rem;
-    }
-
-    .list-item {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
+    .locked { opacity: 0.65; border-style: dashed; }
+    .row { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 10px; }
+    @media (min-width: 640px) { .row.two { grid-template-columns: 1fr 1fr; } }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: 8px; text-align: left; }
     .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--ok);
-      color: #0b1120;
-      font-weight: 700;
-      padding: 10px 18px;
-      border-radius: 999px;
-      display: none;
-      z-index: 999;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      position: fixed; bottom: 16px; right: 16px; z-index: 50;
+      background: var(--navy-2); border: 1px solid var(--gold); color: var(--gold-light);
+      padding: 10px 14px; border-radius: 10px; display: none;
     }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-      margin-top: 8px;
-    }
-    th, td {
-      border: 1px solid var(--border);
-      padding: 8px;
-      text-align: start;
-    }
-    th { background: var(--card-2); color: var(--gold); }
-    .table-wrap { overflow-x: auto; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="brand">
-        <div class="logo-badge">KUNA</div>
-        <div>
-          <h1>KUNA Academy</h1>
-          <p>Kamporito USDT Niger Academy</p>
-        </div>
+  <div class="flag-bar"><span></span><span></span><span></span></div>
+  <header>
+    <div class="brand">
+      <img src="1796911277267.jpg" alt="KUNA Logo" onerror="this.style.display='none'" />
+      <div>
+        <div class="brand-title">KUNA Academy</div>
+        <div class="muted" id="headerSub">Kamporito USDT Niger Academy</div>
       </div>
-
+    </div>
+    <div class="controls">
       <select id="langSelect" aria-label="Language">
         <option value="ha">Hausa</option>
         <option value="fr">Français</option>
-        <option value="ar">العربية</option>
         <option value="en">English</option>
+        <option value="ar">العربية</option>
       </select>
-    </header>
+      <button id="installBtn" class="accent" style="display:none;">Installer</button>
+      <button id="logoutBtn" class="ghost" style="display:none;">Déconnexion</button>
+    </div>
+  </header>
 
-    <nav class="tabs">
-      <button type="button" class="tab-btn active" data-tab="register" data-i18n="tab_register">Rijista & Biya</button>
-      <button type="button" class="tab-btn" data-tab="modules" data-i18n="tab_modules">Fasaloli 11</button>
-      <button type="button" class="tab-btn" data-tab="qa" data-i18n="tab_qa">AI & Tambayoyi</button>
-      <button type="button" class="tab-btn" data-tab="students" data-i18n="tab_students">Maki & Ɗalibai</button>
-      <button type="button" class="tab-btn" data-tab="admin" data-i18n="tab_admin">Admin</button>
-    </nav>
-
-    <!-- 1. RIJISTA & BIYA -->
-    <section id="tab-register" class="panel active">
-      <div class="badge" data-i18n="open_date">Rijista tana buɗewa: 01/01/2027</div>
-      <h2 data-i18n="reg_heading">Rijista, Biya & Shiga Makaranta</h2>
-
-      <div class="pay-box">
-        <h3 style="margin-top:0" data-i18n="pay_title">Hanyoyin Biya ($16)</h3>
-        <p style="font-size:0.88rem; color:var(--muted); margin-bottom:8px;" data-i18n="usdt_label">USDT (BEP-20):</p>
-        <div class="addr-row">
-          <div class="addr-code" id="usdtAddr">0x7F26334f588cBE22C4212C0F27F23dC8078b88cb</div>
-          <button type="button" class="btn btn-sm" id="copyAddrBtn" data-i18n="copy_btn">Kwafa</button>
-        </div>
-        <p style="font-size:0.88rem; margin-top:12px;">
-          <strong data-i18n="mobile_pay">MyNita / Amanata / Wave:</strong> 84970557 / 89138178
+  <main>
+    <section class="hero">
+      <div>
+        <span class="badge" id="openBadge">Ouverture : 01/01/2027</span>
+        <h1 id="heroTitle" style="margin:6px 0 8px;color:var(--gold-light);">Kamporito USDT Niger Academy</h1>
+        <p id="heroDesc" class="muted">
+          3 trimestres (3 mois chacun), examens, pause d'1 mois, top 10 récompensés, parrainage (+1 pt / 10 %) et 11 modules pratiques.
         </p>
+        <div id="sessionBar" class="muted" style="margin-top:10px;"></div>
       </div>
-
-      <form id="registerForm">
-        <div class="field">
-          <label data-i18n="lbl_name">Cikakken Suna</label>
-          <input type="text" id="stuName" required placeholder="Misali: Mahamane Kamporé" />
-        </div>
-        <div class="field">
-          <label data-i18n="lbl_phone">Lambar WhatsApp</label>
-          <input type="tel" id="stuPhone" required placeholder="Misali: 84970557" />
-        </div>
-        <div class="field">
-          <label data-i18n="lbl_ref">Lambar Wanda Ya Kawo Ka (Na zaɓi)</label>
-          <input type="text" id="stuRef" placeholder="Referral / Phone" />
-        </div>
-        <div class="field">
-          <label data-i18n="lbl_tx">Shaidar Biya (TXID / Lambar Biya)</label>
-          <input type="text" id="stuTx" required placeholder="TXID ko lambar rasit" />
-        </div>
-        <button type="submit" class="btn" data-i18n="btn_submit_reg">Aika Rijista</button>
-      </form>
+      <img src="1796911282702.jpg" alt="KUNA Banner" onerror="this.src='1796911277267.jpg'" />
     </section>
 
-    <!-- 2. FASALOLI 11 -->
-    <section id="tab-modules" class="panel">
-      <h2 data-i18n="mod_heading">Fasaloli 11 na KUNA Academy</h2>
-      <div class="grid-modules" id="modulesList"></div>
-    </section>
+    <div class="tabs">
+      <button class="tab active" data-tab="auth" id="tabAuth">Inscription & Paiement</button>
+      <button class="tab" data-tab="courses" id="tabCourses">11 Modules</button>
+      <button class="tab" data-tab="ai" id="tabAi">Q&R / IA</button>
+      <button class="tab" data-tab="admin" id="tabAdmin">Admin & Formateurs</button>
+    </div>
 
-    <!-- 3. AI & TAMBAYOYI -->
-    <section id="tab-qa" class="panel">
-      <h2 data-i18n="qa_heading">AI & Tambayoyi</h2>
-      <form id="qaForm" style="margin-bottom:16px;">
-        <div class="field">
-          <label data-i18n="lbl_question">Rubuta tambayarka</label>
-          <textarea id="qaInput" rows="3" required></textarea>
+    <!-- INSCRIPTION & PAIEMENT -->
+    <section class="panel active" id="panel-auth">
+      <div class="row two">
+        <div class="card">
+          <h3 id="regHeading">Créer un compte / Connexion</h3>
+          <div class="row">
+            <input id="stuName" placeholder="Nom complet / Sunan ɗalibi" />
+            <input id="stuPhone" placeholder="Téléphone / Lambar waya (+227...)" />
+            <input id="stuCode" type="password" placeholder="Code d'accès personnel (PIN)" />
+            <input id="stuRef" placeholder="Code parrain (optionnel)" />
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="primary" id="registerBtn">S'inscrire</button>
+            <button class="ghost" id="loginBtn">Se connecter</button>
+            <button class="ghost" id="demoStudentBtn">Démo Étudiant</button>
+          </div>
         </div>
-        <button type="submit" class="btn" data-i18n="btn_send_qa">Aika Tambaya</button>
-      </form>
-      <div id="qaList"></div>
-    </section>
 
-    <!-- 4. MAKI & DALIBAI -->
-    <section id="tab-students" class="panel">
-      <h2 data-i18n="stu_heading">Maki & Ɗalibai</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th data-i18n="th_name">Suna</th>
-              <th data-i18n="th_phone">Lamba</th>
-              <th data-i18n="th_score">Maki</th>
-              <th data-i18n="th_points">Points</th>
-            </tr>
-          </thead>
-          <tbody id="studentsTableBody"></tbody>
-        </table>
+        <div class="card">
+          <h3 id="payHeading">Paiement (10 000 FCFA ou 16 USDT)</h3>
+          <p class="muted">
+            <strong>MyNita / Amana / Wave :</strong> 89138178 / 84970557<br />
+            <strong>USDT (BEP-20) :</strong> <span class="mono">0x7F26334f588cBE22C4212C0F27F23dC8078b88cb</span>
+          </p>
+          <div class="row">
+            <select id="payMethod">
+              <option value="MyNita">MyNita (10 000 FCFA)</option>
+              <option value="Amana">Amana (10 000 FCFA)</option>
+              <option value="Wave">Wave (10 000 FCFA)</option>
+              <option value="USDT-BEP20">USDT BEP-20 (16 USDT)</option>
+            </select>
+            <input id="payProofFile" type="file" accept="image/*" />
+            <button class="accent" id="submitProofBtn">Envoyer la preuve</button>
+          </div>
+          <img id="proofPreview" alt="Aperçu capture" style="max-width:100%;max-height:160px;display:none;border-radius:8px;margin-top:8px;" />
+        </div>
       </div>
     </section>
 
-    <!-- 5. ADMIN -->
-    <section id="tab-admin" class="panel">
-      <h2 data-i18n="admin_heading">Sashen Admin</h2>
-      <p style="font-size:0.88rem; color:var(--muted); margin-bottom:12px;" data-i18n="admin_note">
-        Duba ɗalibai, ƙara maki ko referral points.
-      </p>
-      <div id="adminList"></div>
-    </section>
-  </div>
+    <!-- 11 MODULES -->
+    <section class="panel" id="panel-courses">
+      <div id="lockNotice" class="card" style="margin-bottom:14px;">
+        <strong>Accès verrouillé :</strong> L'accès complet aux cours s'ouvre après validation admin du paiement (et dès le 01/01/2027 pour les nouvelles cohortes).
+      </div>
+      <div class="grid" id="modulesGrid"></div>
 
-  <div class="toast" id="toast">OK</div>
+      <div class="card" id="moduleWorkspace" style="margin-top:16px;display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <h3 id="activeModTitle" style="margin:0;">Module</h3>
+          <button id="closeModBtn" class="ghost">Fermer</button>
+        </div>
+        <p id="activeModDesc" class="muted"></p>
+        <div id="lessonsList" style="margin:12px 0;"></div>
+        <div class="row two">
+          <input id="msgText" placeholder="Question ou message pour le module..." />
+          <button class="primary" id="sendModMsgBtn">Envoyer</button>
+        </div>
+        <div id="modMessages" class="muted"></div>
+      </div>
+    </section>
+
+    <!-- Q&R / IA -->
+    <section class="panel" id="panel-ai">
+      <div class="card">
+        <h3>Assistant Q&R KUNA</h3>
+        <div class="row two">
+          <input id="aiInput" placeholder="Ex : Comment payer en USDT ou quel est le système de parrainage ?" />
+          <button class="primary" id="aiAskBtn">Demander</button>
+        </div>
+        <div id="aiReply" class="card" style="background:var(--navy-2);margin-top:10px;">
+          Posez une question sur l'inscription, les 11 modules, les examens ou le parrainage.
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN -->
+    <section class="panel" id="panel-admin">
+      <div class="card" id="adminGate">
+        <h3>Connexion Admin / Formateur</h3>
+        <div class="row two">
+          <input id="adminPinInput" type="password" placeholder="PIN Admin (démo : admin2027)" />
+          <button class="primary" id="adminUnlockBtn">Déverrouiller</button>
+        </div>
+      </div>
+
+      <div id="adminConsole" style="display:none;">
+        <div class="grid" style="margin-bottom:14px;">
+          <div class="card"><div class="muted">Total inscrits</div><strong id="statStudents">0</strong></div>
+          <div class="card"><div class="muted">Actifs / Approuvés</div><strong id="statApproved">0</strong></div>
+          <div class="card"><div class="muted">Points parrainage</div><strong id="statPoints">0</strong></div>
+        </div>
+
+        <div class="card" style="margin-bottom:14px;">
+          <h3>Publier une leçon (Texte / Vidéo / Vocal)</h3>
+          <div class="row two">
+            <select id="lessonModSelect"></select>
+            <input id="lessonTitle" placeholder="Titre de la leçon" />
+            <input id="lessonMedia" placeholder="Lien vidéo ou audio (optionnel)" />
+            <input id="lessonBody" placeholder="Résumé / instructions" />
+          </div>
+          <button class="accent" id="addLessonBtn">Ajouter la leçon</button>
+        </div>
+
+        <div class="card">
+          <h3>Étudiants, Paiements & Notes</h3>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nom</th><th>Téléphone</th><th>Parrain / Pts</th><th>Statut</th><th>Note</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
 
   <script>
-    (function () {
-      const STORAGE_KEY_STUDENTS = "kuna_students_v1";
-      const STORAGE_KEY_QA = "kuna_qa_v1";
-      const STORAGE_KEY_LANG = "kuna_lang_v1";
+    const MODULES = [
+      "TokenPocket", "Binance", "Bybit", "Quotex", "Pocket Option",
+      "Neolife", "Termux", "TradingView", "BCA Biz Connect Academy", "XAUUSD", "MT4 & MT5"
+    ];
 
-      const I18N = {
-        ha: {
-          dir: "ltr",
-          tab_register: "Rijista & Biya",
-          tab_modules: "Fasaloli 11",
-          tab_qa: "AI & Tambayoyi",
-          tab_students: "Maki & Ɗalibai",
-          tab_admin: "Admin",
-          open_date: "Rijista tana buɗewa: 01/01/2027",
-          reg_heading: "Rijista, Biya & Shiga Makaranta",
-          pay_title: "Hanyoyin Biya ($16)",
-          usdt_label: "USDT (BEP-20):",
-          copy_btn: "Kwafa",
-          copied: "An kwafi adireshin!",
-          mobile_pay: "MyNita / Amanata / Wave:",
-          lbl_name: "Cikakken Suna",
-          lbl_phone: "Lambar WhatsApp",
-          lbl_ref: "Lambar Wanda Ya Kawo Ka (Na zaɓi)",
-          lbl_tx: "Shaidar Biya (TXID / Lambar Biya)",
-          btn_submit_reg: "Aika Rijista",
-          reg_ok: "An yi rijista cikin nasara!",
-          mod_heading: "Fasaloli 11 na KUNA Academy",
-          open_wa: "Shiga WhatsApp",
-          qa_heading: "AI & Tambayoyi",
-          lbl_question: "Rubuta tambayarka",
-          btn_send_qa: "Aika Tambaya",
-          qa_ok: "An adana tambayarka!",
-          stu_heading: "Maki & Ɗalibai",
-          th_name: "Suna",
-          th_phone: "Lamba",
-          th_score: "Maki",
-          th_points: "Points",
-          admin_heading: "Sashen Admin",
-          admin_note: "Duba ɗalibai, ƙara maki ko referral points.",
-          add_score: "+5 Maki",
-          add_point: "+1 Point",
-          no_data: "Babu bayanai tukuna."
-        },
-        fr: {
-          dir: "ltr",
-          tab_register: "Inscription & Paiement",
-          tab_modules: "11 Modules",
-          tab_qa: "IA & Questions",
-          tab_students: "Notes & Élèves",
-          tab_admin: "Admin",
-          open_date: "Ouverture des inscriptions : 01/01/2027",
-          reg_heading: "Inscription, Paiement & Accès",
-          pay_title: "Moyens de paiement (16 $)",
-          usdt_label: "USDT (BEP-20) :",
-          copy_btn: "Copier",
-          copied: "Adresse copiée !",
-          mobile_pay: "MyNita / Amanata / Wave :",
-          lbl_name: "Nom complet",
-          lbl_phone: "Numéro WhatsApp",
-          lbl_ref: "Parrainage (Optionnel)",
-          lbl_tx: "Preuve de paiement (TXID / Réf)",
-          btn_submit_reg: "Envoyer l'inscription",
-          reg_ok: "Inscription enregistrée avec succès !",
-          mod_heading: "Les 11 Modules de KUNA Academy",
-          open_wa: "Rejoindre WhatsApp",
-          qa_heading: "IA & Questions",
-          lbl_question: "Écrivez votre question",
-          btn_send_qa: "Envoyer la question",
-          qa_ok: "Question enregistrée !",
-          stu_heading: "Notes & Élèves",
-          th_name: "Nom",
-          th_phone: "Téléphone",
-          th_score: "Note",
-          th_points: "Points",
-          admin_heading: "Panneau Admin",
-          admin_note: "Gérer les élèves, les notes et les points.",
-          add_score: "+5 Notes",
-          add_point: "+1 Point",
-          no_data: "Aucune donnée pour le moment."
-        },
-        ar: {
-          dir: "rtl",
-          tab_register: "التسجيل والدفع",
-          tab_modules: "11 وحدة",
-          tab_qa: "الذكاء والأسئلة",
-          tab_students: "الدرجات والطلاب",
-          tab_admin: "الإدارة",
-          open_date: "يفتح التسجيل يوم: 01/01/2027",
-          reg_heading: "التسجيل والدفع ودخول الأكاديمية",
-          pay_title: "طرق الدفع (16 دولار)",
-          usdt_label: "USDT (شبكة BEP-20):",
-          copy_btn: "نسخ",
-          copied: "تم نسخ العنوان!",
-          mobile_pay: "MyNita / Amanata / Wave:",
-          lbl_name: "الاسم الكامل",
-          lbl_phone: "رقم واتساب",
-          lbl_
-          const name = regName.value.trim();
-      const phone = regPhone.value.trim();
-      const refBy = regRef.value.trim();
-      const tx = regTx.value.trim();
-      if (!name || !phone || !tx) {
-        regStatus.textContent = "Cika suna, lamba, da bayanin biyan $16 USDT.";
-        return;
+    const I18N = {
+      ha: {
+        heroTitle: "Kamporito USDT Niger Academy",
+        heroDesc: "Zanguna 3 (kowanne wata 3), jarabawa, hutun wata 1, kyautar zakaru 10, gayyata (+1 maki / 10%) da fasaloli 11.",
+        tabAuth: "Rajista & Biya", tabCourses: "Fasaloli 11", tabAi: "Tambaya / AI", tabAdmin: "Admin & Malamai"
+      },
+      fr: {
+        heroTitle: "Kamporito USDT Niger Academy",
+        heroDesc: "3 trimestres (3 mois chacun), examens, pause d'1 mois, top 10 récompensés, parrainage (+1 pt / 10 %) et 11 modules.",
+        tabAuth: "Inscription & Paiement", tabCourses: "11 Modules", tabAi: "Q&R / IA", tabAdmin: "Admin & Formateurs"
+      },
+      en: {
+        heroTitle: "Kamporito USDT Niger Academy",
+        heroDesc: "3 terms (3 months each), exams, 1-month break, top 10 rewards, referrals (+1 pt / 10%), and 11 tracks.",
+        tabAuth: "Register & Pay", tabCourses: "11 Modules", tabAi: "Q&A / AI", tabAdmin: "Admin & Teachers"
+      },
+      ar: {
+        heroTitle: "أكاديمية كامبوريتو USDT النيجر",
+        heroDesc: "3 فصول دراسية (3 أشهر لكل فصل)، اختبارات، إجازة شهر، جوائز لأفضل 10 طلاب، إحالة (نقطة / 10%) و11 وحدة.",
+        tabAuth: "التسجيل والدفع", tabCourses: "11 وحدة", tabAi: "أسئلة / ذكاء", tabAdmin: "الإدارة والأساتذة"
       }
-      if (refBy) {
-        const inviter = state.students.find(s => s.phone === refBy || s.name.toLowerCase() === refBy.toLowerCase());
-        if (inviter) inviter.refPoints = (inviter.refPoints || 0) + 1;
+    };
+
+    const STORAGE_KEY = "kuna_academy_v1";
+    const defaultState = {
+      lang: "ha",
+      currentPhone: null,
+      adminUnlocked: false,
+      students: [
+        { name: "Demo Student", phone: "+22790000001", code: "1234", refBy: "", points: 2, approved: true, score: 85, proofMethod: "Wave" }
+      ],
+      lessons: Object.fromEntries(MODULES.map(m => [m, [{ title: "Introduction", body: "Bases et sécurité du compte.", media: "" }]])),
+      messages: Object.fromEntries(MODULES.map(m => [m, []]))
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...defaultState, ...JSON.parse(raw) } : structuredClone(defaultState);
+      } catch {
+        return structuredClone(defaultState);
       }
-      state.students.push({ name, phone, refBy, refPoints: 0, examScore: "-", tx });
-      save();
-      renderStudents();
-      regStatus.textContent = "An yi rijista! Ana buɗe sashin Fasaloli 11...";
-      document.querySelector('nav button[data-tab="tracks"]').click();
+    }
+    let state = loadState();
+    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => (el.style.display = "none"), 2800);
     }
 
-    function renderTracks() {
-      const box = document.getElementById("tracksList");
-      box.innerHTML = TRACKS.map((t, i) => {
-        const msg = encodeURIComponent(`KUNA - Fasali ${i + 1}: ${t} (Video / Vocal / Message)`);
-        return `
-          <div class="card" style="background:var(--panel-2)">
-            <strong>${i + 1}. ${t}</strong>
-            <p style="color:var(--muted);font-size:13px">Mahadi na musamman don tura video, vocal, ko saƙo kai tsaye.</p>
-            <div class="row">
-              <a href="https://wa.me/22789138178?text=${msg}" target="_blank" rel="noopener"><button type="button">WhatsApp 1</button></a>
-              <a href="https://wa.me/22784970557?text=${msg}" target="_blank" rel="noopener"><button type="button" class="secondary">WhatsApp 2</button></a>
-            </div>
-          </div>`;
-      }).join("");
+    function currentStudent() {
+      return state.students.find(s => s.phone === state.currentPhone) || null;
     }
 
-    function addQA() {
-      const author = qaAuthor.value.trim() || "Ɗalibi";
-      const text = qaInput.value.trim();
-      if (!text) return;
-      state.qa.unshift({ author, text });
-      save();
-      qaInput.value = "";
-      renderQA();
+    function applyLang() {
+      const l = I18N[state.lang] || I18N.fr;
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+      document.getElementById("langSelect").value = state.lang;
+      document.getElementById("heroTitle").textContent = l.heroTitle;
+      document.getElementById("heroDesc").textContent = l.heroDesc;
+      document.getElementById("tabAuth").textContent = l.tabAuth;
+      document.getElementById("tabCourses").textContent = l.tabCourses;
+      document.getElementById("tabAi").textContent = l.tabAi;
+      document.getElementById("tabAdmin").textContent = l.tabAdmin;
     }
 
-    function renderQA() {
-      qaList.innerHTML = state.qa.map(item =>
-        `<div class="card" style="background:var(--panel-2)"><strong>${item.author}</strong><div>${item.text}</div></div>`
-      ).join("");
+    function renderSession() {
+      const stu = currentStudent();
+      const bar = document.getElementById("sessionBar");
+      const logoutBtn = document.getElementById("logoutBtn");
+      if (stu) {
+        bar.textContent = `${stu.name} (${stu.phone}) • Points: ${stu.points} • Note: ${stu.score ?? "-"} • Statut: ${stu.approved ? "Actif" : "En attente"}`;
+        logoutBtn.style.display = "inline-block";
+      } else {
+        bar.textContent = "Non connecté.";
+        logoutBtn.style.display = "none";
+      }
+      const unlocked = Boolean(stu && stu.approved) || state.adminUnlocked;
+      document.getElementById("lockNotice").style.display = unlocked ? "none" : "block";
+      renderModules(unlocked);
     }
 
-    function renderStudents() {
-      studentCount.textContent = `Jimillar ɗalibai: ${state.students.length}`;
-      studentsBody.innerHTML = state.students.map((s, idx) => `
-        <tr>
-          <td>${idx + 1}</td>
+    function renderModules(unlocked) {
+      const grid = document.getElementById("modulesGrid");
+      grid.innerHTML = "";
+      MODULES.forEach((name, i) => {
+        const div = document.createElement("div");
+        div.className = "card" + (unlocked ? "" : " locked");
+        const count = (state.lessons[name] || []).length;
+        div.innerHTML = `
+          <span class="badge">#${i + 1}</span>
+          <h4 style="margin:0 0 6px;">${name}</h4>
+          <div class="muted">${count} leçon(s)</div>
+          <button class="${unlocked ? "primary" : "ghost"}" style="margin-top:10px;width:100%;" ${unlocked ? "" : "disabled"}>
+            ${unlocked ? "Ouvrir" : "Verrouillé"}
+          </button>`;
+        if (unlocked) div.querySelector("button").onclick = () => openModule(name);
+        grid.appendChild(div);
+      });
+    }
+
+    let activeModule = null;
+    function openModule(name) {
+      activeModule = name;
+      const ws = document.getElementById("moduleWorkspace");
+      ws.style.display = "block";
+      document.getElementById("activeModTitle").textContent = name;
+      document.getElementById("activeModDesc").textContent = "Espace cours, vocal/vidéo et discussions du module.";
+      const lessons = state.lessons[name] || [];
+      document.getElementById("lessonsList").innerHTML = lessons.map(l => `
+        <div class="card" style="margin-bottom:8px;background:var(--navy-2);">
+          <strong>${l.title}</strong>
+          <p class="muted" style="margin:4px 0;">${l.body || ""}</p>
+          ${l.media ? `<a href="${l.media}" target="_blank" rel="noopener" style="color:var(--gold-light);">Média / Lien</a>` : ""}
+        </div>`).join("");
+      renderMessages();
+    }
+
+    function renderMessages() {
+      if (!activeModule) return;
+      const msgs = state.messages[activeModule] || [];
+      document.getElementById("modMessages").innerHTML = msgs.map(m => `<div>• <strong>${m.from} :</strong> ${m.text}</div>`).join("") || "Aucun message.";
+    }
+
+    function renderAdmin() {
+      const gate = document.getElementById("adminGate");
+      const consoleEl = document.getElementById("adminConsole");
+      gate.style.display = state.adminUnlocked ? "none" : "block";
+      consoleEl.style.display = state.adminUnlocked ? "block" : "none";
+      if (!state.adminUnlocked) return;
+
+      document.getElementById("statStudents").textContent = state.students.length;
+      document.getElementById("statApproved").textContent = state.students.filter(s => s.approved).length;
+      document.getElementById("statPoints").textContent = state.students.reduce((a, s) => a + (s.points || 0), 0);
+
+      const sel = document.getElementById("lessonModSelect");
+      sel.innerHTML = MODULES.map(m => `<option value="${m}">${m}</option>`).join("");
+
+      const tbody = document.getElementById("studentsTable");
+      tbody.innerHTML = "";
+      state.students.forEach((s, idx) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
           <td>${s.name}</td>
           <td>${s.phone}</td>
-          <td>${s.refPoints || 0}</td>
-          <td>${s.examScore ?? "-"}</td>
-        </tr>`).join("");
-      scoreStudentSelect.innerHTML = state.students.map((s, idx) =>
-        `<option value="${idx}">${s.name} (${s.phone})</option>`
-      ).join("");
+          <td>${s.points || 0}</td>
+          <td>${s.approved ? "Approuvé" : "En attente"}</td>
+          <td><input type="number" min="0" max="100" value="${s.score ?? ""}" style="width:72px;" data-score="${idx}" /></td>
+          <td>
+            <button class="accent" data-approve="${idx}">${s.approved ? "Suspendre" : "Valider"}</button>
+          </td>`;
+        tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll("[data-approve]").forEach(btn => {
+        btn.onclick = () => {
+          const i = Number(btn.dataset.approve);
+          state.students[i].approved = !state.students[i].approved;
+          saveState(); renderAdmin(); renderSession(); toast("Statut mis à jour.");
+        };
+      });
+      tbody.querySelectorAll("[data-score]").forEach(inp => {
+        inp.onchange = () => {
+          const i = Number(inp.dataset.score);
+          state.students[i].score = Number(inp.value);
+          saveState(); toast("Note enregistrée.");
+        };
+      });
     }
 
-    function unlockAdmin() {
-      if (adminCode.value.trim() === "ADMIN-KUNA") {
-        adminPanel.classList.remove("hidden");
-      } else {
-        alert("Lambar Admin ba daidai ba.");
+    // Tabs
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+      };
+    });
+
+    document.getElementById("langSelect").onchange = (e) => { state.lang = e.target.value; saveState(); applyLang(); };
+
+    document.getElementById("registerBtn").onclick = () => {
+      const name = document.getElementById("stuName").value.trim();
+      const phone = document.getElementById("stuPhone").value.trim();
+      const code = document.getElementById("stuCode").value.trim();
+      const refBy = document.getElementById("stuRef").value.trim();
+      if (!name || !phone || !code) return toast("Remplissez nom, téléphone et code.");
+      if (state.students.some(s => s.phone === phone)) return toast("Numéro déjà enregistré.");
+      if (refBy) {
+        const refStu = state.students.find(s => s.phone === refBy);
+        if (refStu) refStu.points = (refStu.points || 0) + 1;
       }
-    }
+      state.students.push({ name, phone, code, refBy, points: 0, approved: false, score: null, proofMethod: "" });
+      state.currentPhone = phone;
+      saveState(); renderSession(); renderAdmin();
+      toast("Compte créé. Envoyez votre preuve de paiement.");
+    };
 
-    function saveScore() {
-      const idx = Number(scoreStudentSelect.value);
-      const s = state.students[idx];
-      if (!s) return;
-      if (examScoreInput.value !== "") s.examScore = Number(examScoreInput.value);
-      if (refBonusInput.value !== "") s.refPoints = Number(refBonusInput.value);
-      save();
-      renderStudents();
-      alert("An adana maki.");
-    }
+    document.getElementById("loginBtn").onclick = () => {
+      const phone = document.getElementById("stuPhone").value.trim();
+      const code = document.getElementById("stuCode").value.trim();
+      const found = state.students.find(s => s.phone === phone && s.code === code);
+      if (!found) return toast("Identifiants invalides.");
+      state.currentPhone = found.phone;
+      saveState(); renderSession(); toast("Connecté.");
+    };
 
+    document.getElementById("demoStudentBtn").onclick = () => {
+      state.currentPhone = "+22790000001";
+      saveState(); renderSession(); toast("Démo étudiant active.");
+    };
+
+    document.getElementById("logoutBtn").onclick = () => {
+      state.currentPhone = null; state.adminUnlocked = false;
+      saveState(); renderSession(); renderAdmin();
+    };
+
+    document.getElementById("payProofFile").onchange = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const img = document.getElementById("proofPreview");
+      img.src = URL.createObjectURL(file);
+      img.style.display = "block";
+    };
+
+    document.getElementById("submitProofBtn").onclick = () => {
+      const stu = currentStudent();
+      if (!stu) return toast("Connectez-vous d'abord.");
+      stu.proofMethod = document.getElementById("payMethod").value;
+      saveState(); toast("Preuve enregistrée pour validation admin.");
+    };
+
+    document.getElementById("closeModBtn").onclick = () => {
+      document.getElementById("moduleWorkspace").style.display = "none";
+    };
+
+    document.getElementById("sendModMsgBtn").onclick = () => {
+      const stu = currentStudent();
+      const text = document.getElementById("msgText").value.trim();
+      if (!activeModule || !text) return;
+      state.messages[activeModule].push({ from: stu ? stu.name : "Admin", text });
+      document.getElementById("msgText").value = "";
+      saveState(); renderMessages();
+    };
+
+    document.getElementById("aiAskBtn").onclick = () => {
+      const q = document.getElementById("aiInput").value.toLowerCase();
+      let rep = "Les cours couvrent 11 modules en 3 trimestres (ouverture 01/01/2027).";
+      if (q.includes("usdt") || q.includes("pay") || q.includes("biya")) {
+        rep = "Paiement : 10 000 FCFA (MyNita / Amana / Wave : 89138178 / 84970557) ou 16 USDT (BEP-20 : 0x7F26334f588cBE22C4212C0F27F23dC8078b88cb).";
+      } else if (q.includes("parrain") || q.includes("gayyata") || q.includes("ref")) {
+        rep = "Chaque filleul inscrit ajoute +1 point et correspond à 10 % de commission théorique.";
+      }
+      document.getElementById("aiReply").textContent = rep;
+    };
+
+    document.getElementById("adminUnlockBtn").onclick = () => {
+      if (document.getElementById("adminPinInput").value !== "admin2027") return toast("PIN incorrect.");
+      state.adminUnlocked = true;
+      saveState(); renderAdmin(); renderSession(); toast("Admin déverrouillé.");
+    };
+
+    document.getElementById("addLessonBtn").onclick = () => {
+      const mod = document.getElementById("lessonModSelect").value;
+      const title = document.getElementById("lessonTitle").value.trim();
+      const media = document.getElementById("lessonMedia").value.trim();
+      const body = document.getElementById("lessonBody").value.trim();
+      if (!title) return toast("Titre requis.");
+      state.lessons[mod].push({ title, media, body });
+      saveState();
+      document.getElementById("lessonTitle").value = "";
+      document.getElementById("lessonMedia").value = "";
+      document.getElementById("lessonBody").value = "";
+      toast("Leçon ajoutée.");
+      if (activeModule === mod) openModule(mod);
+    };
+
+    // PWA install prompt
     let deferredPrompt = null;
-    window.addEventListener("beforeinstallprompt", e => {
+    window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       deferredPrompt = e;
-      installBtn.classList.remove("hidden");
-    });
-    installBtn.addEventListener("click", async () => {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      deferredPrompt = null;
-      installBtn.classList.add("hidden");
+      const btn = document.getElementById("installBtn");
+      btn.style.display = "inline-block";
+      btn.onclick = async () => {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        btn.style.display = "none";
+      };
     });
 
-    const savedLang = localStorage.getItem("kuna_lang") || "ha";
-    langSelect.value = savedLang;
-    applyLang(savedLang);
-    langSelect.addEventListener("change", () => applyLang(langSelect.value));
-    renderTracks();
-    renderQA();
-    renderStudents();
+    applyLang();
+    renderSession();
+    renderAdmin();
   </script>
 </body>
 </html>
