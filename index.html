@@ -2,387 +2,394 @@
 <html lang="ha" dir="ltr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kamporito USDT Niger Academy (KUNA)</title>
-  <meta name="theme-color" content="#071124" />
+  <meta name="theme-color" content="#d4af37" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./1796911282702.jpg" />
   <style>
     :root {
-      --navy: #071124; --navy-card: #0e1d3a; --gold: #d4af37; --gold-light: #f3d26b;
-      --text: #f5f7fb; --muted: #9fb0cc; --danger: #e74c3c; --success: #2ecc71;
-      --border: rgba(212, 175, 55, 0.28);
+      --bg: #0b0e14;
+      --panel: #131924;
+      --panel-2: #192232;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.16);
+      --text: #f3f5f8;
+      --muted: #9aa7bd;
+      --ok: #1ea672;
+      --danger: #e05252;
+      --border: rgba(212, 175, 55, 0.30);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
-    body { background: var(--navy); color: var(--text); min-height: 100vh; padding-bottom: 84px; }
-    #splash {
-      position: fixed; inset: 0; z-index: 9999; background: var(--navy);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 20px; text-align: center; gap: 12px;
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #172033, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 40px;
     }
-    #splash img.promo {
-      width: 100%; max-width: 380px; max-height: 52vh; object-fit: contain;
-      border-radius: 16px; border: 2px solid var(--gold);
-    }
-    .btn {
-      background: linear-gradient(135deg, var(--gold), #b0881f); color: #071124;
-      border: none; border-radius: 12px; padding: 12px 18px; font-weight: 700; cursor: pointer;
-    }
-    .btn-outline {
-      background: transparent; color: var(--gold-light); border: 1px solid var(--gold);
-      border-radius: 10px; padding: 9px 14px; font-weight: 600; cursor: pointer;
-    }
-    .btn-sm { padding: 7px 11px; font-size: 13px; border-radius: 8px; }
-    .btn-success { background: var(--success); color: #071124; }
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 12px; }
     header {
-      position: sticky; top: 0; z-index: 50; background: rgba(7,17,36,0.96);
-      border-bottom: 1px solid var(--border); padding: 10px 14px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 10px 14px;
+      position: sticky; top: 8px; z-index: 30; backdrop-filter: blur(10px);
     }
     .brand { display: flex; align-items: center; gap: 10px; }
-    .brand img { width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--gold); object-fit: cover; }
-    .brand h1 { font-size: 15px; color: var(--gold-light); }
-    .brand small { color: var(--muted); font-size: 11px; }
-    select.lang-select {
-      background: var(--navy-card); color: var(--gold-light);
-      border: 1px solid var(--gold); border-radius: 8px; padding: 6px 8px; font-weight: 600;
+    .brand img {
+      width: 50px; height: 50px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--gold); background: var(--panel-2);
     }
-    main { max-width: 720px; margin: 0 auto; padding: 14px; }
+    .brand h1 { margin: 0; font-size: 0.98rem; color: var(--gold); }
+    .brand small { color: var(--muted); display: block; font-size: 0.78rem; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button, input, select, textarea {
+      font: inherit; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--panel-2); color: var(--text); padding: 9px 12px;
+    }
+    button { cursor: pointer; font-weight: 600; }
+    button.gold { background: var(--gold); color: #111; border: none; }
+    button.ok { background: var(--ok); color: #fff; border: none; }
+    button.danger { background: var(--danger); color: #fff; border: none; }
+    button.ghost { background: transparent; }
     .card {
-      background: var(--navy-card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 14px; margin-bottom: 14px;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px; margin-top: 14px;
     }
-    .card h2 { font-size: 16px; color: var(--gold-light); margin-bottom: 8px; }
-    .muted { color: var(--muted); font-size: 13px; line-height: 1.45; margin-bottom: 8px; }
-    .field { margin-bottom: 10px; }
-    .field label { display: block; font-size: 13px; color: var(--gold-light); margin-bottom: 4px; font-weight: 600; }
-    .field input, .field textarea {
-      width: 100%; background: #071124; color: var(--text);
-      border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 14px;
+    .promo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .promo-img {
+      width: 100%; border-radius: 14px; border: 1px solid var(--border); object-fit: cover; margin-top: 8px;
     }
-    .badge {
-      display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
-      background: rgba(231,76,60,0.2); color: #ff9c92; border: 1px solid #e74c3c;
+    .pill {
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      background: var(--gold-soft); color: var(--gold); font-size: 0.8rem; font-weight: 700;
     }
-    .badge.ok { background: rgba(46,204,113,0.2); color: #6ef0a4; border-color: #2ecc71; }
-    .pay-box { background: #071124; border: 1px dashed var(--gold); border-radius: 12px; padding: 12px; margin: 10px 0; font-size: 13px; line-height: 1.6; }
-    .mono { font-family: monospace; word-break: break-all; color: var(--gold-light); font-size: 12.5px; }
-    .course-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-    .course-item { background: #071124; border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; cursor: pointer; }
-    .course-icon {
-      width: 46px; height: 46px; margin: 0 auto 8px; border-radius: 50%;
-      background: rgba(212,175,55,0.16); border: 1.5px solid var(--gold);
-      display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--gold-light);
-    }
-    .feed { max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
-    .msg { background: #071124; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 13px; }
-    .msg .meta { font-size: 11px; color: var(--gold-light); margin-bottom: 3px; font-weight: 600; }
-    nav.bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
-      background: #071124; border-top: 1px solid var(--border);
-      display: flex; justify-content: space-around; padding: 8px 4px;
-    }
-    nav.bottom-nav button {
-      background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 600;
-      display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
-    }
-    nav.bottom-nav button.active { color: var(--gold-light); }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 10px; }
+    .stat-box { background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; }
+    .stat-box strong { display: block; font-size: 1.25rem; color: var(--gold); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .tab.active { background: var(--gold); color: #111; }
     .hidden { display: none !important; }
-    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .copy-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
-    .stat { background: #071124; border: 1px solid var(--border); border-radius: 10px; padding: 10px; text-align: center; }
-    .stat b { display: block; color: var(--gold-light); font-size: 18px; }
-    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    th, td { border-bottom: 1px solid var(--border); padding: 7px 6px; text-align: left; }
-    th { color: var(--gold-light); }
+    .modules { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+    .mod {
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .mod-top { display: flex; align-items: center; gap: 10px; }
+    .badge {
+      width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+      background: var(--gold-soft); color: var(--gold); font-weight: 800; font-size: 0.85rem; flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+    .pay-box { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+    .pay-item { background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px; font-size: 0.88rem; }
+    .addr { word-break: break-all; font-family: monospace; font-size: 0.78rem; color: var(--gold); display: block; margin: 4px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 8px; }
+    th, td { border-bottom: 1px solid rgba(255,255,255,0.08); padding: 8px; text-align: left; }
+    .muted { color: var(--muted); font-size: 0.88rem; }
+    .chat-log {
+      max-height: 240px; overflow-y: auto; background: var(--panel-2);
+      border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin-bottom: 10px;
+    }
+    .chat-msg { margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .chat-msg strong { color: var(--gold); }
+    .ai-box { background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-top: 10px; }
   </style>
 </head>
 <body>
-  <div id="splash">
-    <img src="1796911382292.jpg" alt="KUNA Promo" class="promo" />
-    <h2 style="color:var(--gold-light);">Kamporito USDT Niger Academy</h2>
-    <p class="muted" data-i18n="splash_sub">Koyon Crypto, USDT & Trading (Zanguna 3 • 01/01/2027)</p>
-    <div class="row">
-      <button type="button" class="btn" id="enterBtn" data-i18n="enter_app">Shiga Cikin App</button>
-      <button type="button" class="btn-outline" id="demoBtn">Gwaji Kai Tsaye (Demo)</button>
-    </div>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <img src="./1796911282702.jpg" alt="KUNA Logo" onerror="this.src='./1796911382292.jpg'; this.onerror=null;" />
+        <div>
+          <h1 id="tTitle">Kamporito USDT Niger Academy (KUNA)</h1>
+          <small id="tSub">Rajista: 01/01/2027 • 10,000 FCFA / $16 USDT BEP-20 • Zanguna 3</small>
+        </div>
+      </div>
+      <div class="row">
+        <button id="installBtn" class="ok hidden">Install App</button>
+        <select id="langSelect" onchange="applyLang()" aria-label="Language">
+          <option value="ha">Hausa</option>
+          <option value="fr">Français</option>
+          <option value="ar">العربية</option>
+          <option value="en">English</option>
+        </select>
+        <span id="roleBadge" class="pill">Baƙo</span>
+        <button id="logoutBtn" class="ghost hidden" onclick="logout()">Fita</button>
+      </div>
+    </header>
+
+    <!-- 1. TALLA, SHIGA & RAJISTA -->
+    <section id="gateSection" class="card">
+      <div class="promo-grid">
+        <div>
+          <span class="pill">KUNA OFFICIAL</span>
+          <h2 id="tHero" style="margin:8px 0 6px;">Makarantar USDT, P2P, XAUUSD & Fasaha</h2>
+          <p id="tDesc" class="muted">
+            Ba mai damar karatu sai da izini, biyan kuɗin rajista, da Access Code.
+          </p>
+          <img class="promo-img" src="./1796911382292.jpg" alt="Tambarin Talla KUNA" onerror="this.src='./1796911282702.jpg'; this.onerror=null;" />
+        </div>
+
+        <div>
+          <h3 id="tLoginTitle" style="margin-top:0;">A) Shiga Makaranta (Access Code)</h3>
+          <div class="row" style="margin-bottom:8px;">
+            <input id="loginName" placeholder="Suna / Nom" style="flex:1" />
+            <input id="loginPhone" placeholder="Lambar Waya" style="flex:1" />
+          </div>
+          <div class="row">
+            <input id="loginCode" placeholder="Access Code (Misali: KUNA-2027)" style="flex:1" />
+            <button id="tLoginBtn" class="gold" onclick="loginStudent()">Shiga</button>
+          </div>
+          <p id="loginErr" class="muted" style="color:var(--danger);margin:6px 0 0;"></p>
+
+          <hr style="border:0;border-top:1px solid var(--border);margin:16px 0;" />
+
+          <h3 id="tRegTitle">B) Sabon Rajista & Biyan Kuɗi</h3>
+          <div class="pay-box" style="margin-bottom:10px;">
+            <div class="pay-item">
+              <strong>MyNita</strong><br /><span>89138178</span>
+              <button class="ghost" style="padding:3px 8px;" onclick="copyText('89138178')">Copy</button>
+            </div>
+            <div class="pay-item">
+              <strong>Amanata</strong><br /><span>84970557</span>
+              <button class="ghost" style="padding:3px 8px;" onclick="copyText('84970557')">Copy</button>
+            </div>
+            <div class="pay-item">
+              <strong>Wave</strong><br /><span>89138178</span>
+              <button class="ghost" style="padding:3px 8px;" onclick="copyText('89138178')">Copy</button>
+            </div>
+            <div class="pay-item" style="grid-column: 1 / -1;">
+              <strong>USDT (BEP-20) — $16</strong>
+              <span class="addr">0x7F26334f588cBE22C4212C0F27F23dC8078b88cb</span>
+              <button class="ghost" style="padding:3px 8px;" onclick="copyText('0x7F26334f588cBE22C4212C0F27F23dC8078b88cb')">Copy BEP-20 Address</button>
+            </div>
+          </div>
+
+          <div class="row" style="margin-bottom:8px;">
+            <input id="regName" placeholder="Sunan ɗalibi" style="flex:1" />
+            <input id="regPhone" placeholder="Lambar waya" style="flex:1" />
+          </div>
+          <div class="row" style="margin-bottom:8px;">
+            <select id="regMethod" style="flex:1">
+              <option value="MyNita (10,000 FCFA)">MyNita (10,000 FCFA)</option>
+              <option value="Amanata (10,000 FCFA)">Amanata (10,000 FCFA)</option>
+              <option value="Wave (10,000 FCFA)">Wave (10,000 FCFA)</option>
+              <option value="USDT BEP-20 ($16)">USDT BEP-20 ($16)</option>
+            </select>
+            <input id="regRef" placeholder="Code ɗin wanda ya gayyace ka" style="flex:1" />
+          </div>
+          <div class="row" style="margin-bottom:8px;">
+            <label class="muted" style="flex:1">Capture d'écran (Shaidar biya):
+              <input id="regProof" type="file" accept="image/*" />
+            </label>
+          </div>
+          <button id="tRegBtn" class="gold" style="width:100%" onclick="submitRegistration()">
+            Tura Rajista & Shaidar Biya zuwa WhatsApp Admin
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CIKIN MAKARANTA -->
+    <section id="appSection" class="hidden">
+      <div class="card">
+        <div class="stats-grid">
+          <div class="stat-box"><strong id="myExamPts">0</strong><span id="tExamLbl" class="muted">Makin Jarabawa</span></div>
+          <div class="stat-box"><strong id="myRefPts">0</strong><span id="tRefPtsLbl" class="muted">Makin Gayyata</span></div>
+          <div class="stat-box"><strong id="myTotalPts">0</strong><span id="tTotalLbl" class="muted">Jimlar Maki</span></div>
+          <div class="stat-box"><strong id="myBonusFcfa">0 FCFA</strong><span id="tBonusLbl" class="muted">Ribar Gayyata (10%)</span></div>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" id="tabCourses" onclick="showTab('coursesTab', this)">Fasaloli 11</button>
+        <button class="tab" id="tabCalendar" onclick="showTab('calendarTab', this)">Zanguna & Zakaru 10</button>
+        <button class="tab" id="tabRef" onclick="showTab('refTab', this)">Gayyata (10%)</button>
+        <button class="tab" id="tabChat" onclick="showTab('chatTab', this)">Tattaunawa & AI</button>
+        <button class="tab hidden" id="tabAdmin" onclick="showTab('adminTab', this)">Admin & Malamai</button>
+      </div>
+
+      <!-- FASALOLI 11 -->
+      <div id="coursesTab" class="card">
+        <h2 id="tModulesHead" style="margin:0;">Fasalolin Karatu (11)</h2>
+        <p class="muted" style="margin:4px 0 0;">Vocal • Video • Rubutu • Tambaya</p>
+        <div id="modulesGrid" class="modules"></div>
+
+        <div id="lessonViewer" class="card hidden" style="background:var(--panel-2);">
+          <h3 id="viewerTitle" style="margin-top:0;color:var(--gold);"></h3>
+          <p id="viewerNote" class="muted"></p>
+          <div id="teacherMediaEdit" class="row hidden" style="margin-bottom:10px;">
+            <input id="vocalUrl" placeholder="Link ɗin Vocal/Audio" style="flex:1" />
+            <input id="videoUrl" placeholder="Link ɗin Video Lesson" style="flex:1" />
+            <button class="gold" onclick="saveLessonMedia()">Ajiye Karatu</button>
+          </div>
+          <p class="muted"><strong>Vocal:</strong> <span id="viewerVocal">—</span></p>
+          <p class="muted"><strong>Video:</strong> <span id="viewerVideo">—</span></p>
+          <textarea id="studentQuestion" rows="2" placeholder="Tambaya game da wannan fasali..." style="width:100%;margin-bottom:8px;"></textarea>
+          <button class="gold" onclick="sendQuestion()">Tura Tambaya zuwa WhatsApp Malamai</button>
+        </div>
+      </div>
+
+      <!-- ZANGUNA 3 & ZAKARU 10 -->
+      <div id="calendarTab" class="card hidden">
+        <h2 style="margin-top:0;">Zanguna 3, Jarabawa & Hutu</h2>
+        <table>
+          <thead><tr><th>Zango</th><th>Lokaci</th><th>Jarabawa</th><th>Hutu</th></tr></thead>
+          <tbody>
+            <tr><td>Zango 1</td><td>Watanni 3</td><td>Maki + Kimantawa</td><td>Wata 1</td></tr>
+            <tr><td>Zango 2</td><td>Watanni 3</td><td>Maki + Kimantawa</td><td>Wata 1</td></tr>
+            <tr><td>Zango 3</td><td>Watanni 3</td><td>Jarabawar Karshe</td><td>Wata 1</td></tr>
+          </tbody>
+        </table>
+        <h3>Zakaru 10 na Farko (Maki: Jarabawa + Gayyata)</h3>
+        <ol id="topTenList" class="muted"></ol>
+      </div>
+
+      <!-- GAYYATA 10% -->
+      <div id="refTab" class="card hidden">
+        <h2 style="margin-top:0;">Gayyata (Maki 1 + 10% = 1,000 FCFA)</h2>
+        <p class="muted">Lambar gayyatarka: <strong id="myRefCode" style="color:var(--gold);">KUNA-REF</strong>
+          <button class="ghost" style="padding:2px 8px;" onclick="copyRefLink()">Copy Link</button>
+        </p>
+        <div class="row">
+          <input id="refCountInput" type="number" min="0" value="0" placeholder="Adadin mutane" />
+          <button class="gold" onclick="calcReferral()">Lissafa Riba</button>
+        </div>
+        <p id="refResult" style="margin-top:10px;font-weight:700;"></p>
+      </div>
+
+      <!-- TATTAUNAWA & AI -->
+      <div id="chatTab" class="card hidden">
+        <h2 style="margin-top:0;">Tattaunawa ta Kai Tsaye (Cikin App)</h2>
+        <div id="chatLog" class="chat-log"></div>
+        <div class="row" style="margin-bottom:16px;">
+          <input id="chatInput" placeholder="Rubuta saƙo a cikin aji..." style="flex:1" />
+          <button class="gold" onclick="sendChatMsg()">Aika</button>
+        </div>
+
+        <hr style="border:0;border-top:1px solid var(--border);margin:14px 0;" />
+
+        <h3>AI Mataimakin Karatu (Q&A)</h3>
+        <div class="row">
+          <input id="aiQuery" placeholder="Tambayi komai (TokenPocket, Binance, BEP-20, XAUUSD, Zango, 10%)..." style="flex:1" />
+          <button class="gold" onclick="askAi()">Amsa</button>
+        </div>
+        <div id="aiAnswer" class="ai-box muted">Rubuta tambaya don samun amsa nan take.</div>
+      </div>
+
+      <!-- ADMIN & MALAMAI -->
+      <div id="adminTab" class="card hidden">
+        <h2 style="margin-top:0;">Admin & Malamai</h2>
+
+        <h3>1. Ƙirƙirar Access Code / Naɗa Malami</h3>
+        <div class="row" style="margin-bottom:10px;">
+          <input id="newCodeInput" placeholder="Sabon Code (Misali: KUNA-101)" style="flex:1" />
+          <select id="newCodeRole">
+            <option value="student">Dalibi</option>
+            <option value="teacher">Malami (Sub-Admin)</option>
+          </select>
+          <button class="gold" onclick="addAccessCode()">Ƙara</button>
+        </div>
+        <table>
+          <thead><tr><th>Code</th><th>Mataki</th><th>Aiki</th></tr></thead>
+          <tbody id="codesTable"></tbody>
+        </table>
+
+        <hr style="border:0;border-top:1px solid var(--border);margin:16px 0;" />
+
+        <h3>2. Jerin Dalibai, Maki & Gayyata</h3>
+        <div class="row" style="margin-bottom:10px;">
+          <input id="stName" placeholder="Sunan ɗalibi" style="flex:1" />
+          <input id="stPhone" placeholder="Lambar waya" style="flex:1" />
+          <input id="stExam" type="number" placeholder="Makin Jarabawa" style="width:120px" />
+          <input id="stRefs" type="number" placeholder="Gayyata" style="width:100px" />
+          <button class="gold" onclick="addOrUpdateStudent()">Ajiye</button>
+        </div>
+        <table>
+          <thead><tr><th>Suna</th><th>Waya</th><th>Jarabawa</th><th>Gayyata</th><th>Jimla</th><th>Riba (10%)</th></tr></thead>
+          <tbody id="studentsTable"></tbody>
+        </table>
+
+        <hr style="border:0;border-top:1px solid var(--border);margin:16px 0;" />
+
+        <h3>3. Sanarwa zuwa Cikin App</h3>
+        <div class="row">
+          <input id="announceInput" placeholder="Rubuta sabuwar sanarwa ga dukkan ɗalibai..." style="flex:1" />
+          <button class="gold" onclick="postAnnouncement()">Yaɗa Sanarwa</button>
+        </div>
+      </div>
+    </section>
   </div>
 
-  <header>
-    <div class="brand">
-      <img src="1796911277267.jpg" alt="KUNA Logo" />
-      <div>
-        <h1>KUNA Academy</h1>
-        <small id="header-user">Kamporito USDT Niger</small>
-      </div>
-    </div>
-    <select class="lang-select" id="langSelect">
-      <option value="ha">Hausa</option>
-      <option value="fr">Français</option>
-      <option value="en">English</option>
-      <option value="ar">العربية</option>
-    </select>
-  </header>
-
-  <main>
-    <section id="tab-home">
-      <div class="card">
-        <div class="copy-row">
-          <h2 data-i18n="reg_title">Rijista & Biyan Kuɗi</h2>
-          <span class="badge" id="acc-badge">Ba a amince ba</span>
-        </div>
-        <p class="muted" data-i18n="reg_desc">Babu mai damar buɗe darussa sai ya biya 10,000 FCFA (ko 16 USDT BEP-20) kuma Admin ya amince.</p>
-
-        <div class="pay-box">
-          <strong style="color:var(--gold-light);">MyNita / Amana / Wave (10,000 FCFA):</strong>
-          <span class="mono">89138178</span> / <span class="mono">84970557</span><br/>
-          <strong style="color:var(--gold-light);">USDT (BEP-20) — $16:</strong>
-          <span class="mono">0x7F26334f588cBE22C4212C0F27F23dC8078b88cb</span>
-        </div>
-
-        <form id="regForm">
-          <div class="field"><label>Cikakken Suna</label><input type="text" id="regName" required placeholder="Misali: Mahamane Amadou" /></div>
-          <div class="field"><label>Lambar Waya</label><input type="tel" id="regPhone" required placeholder="89138178" /></div>
-          <div class="field"><label>Code na Sirri</label><input type="text" id="regCode" required placeholder="KUNA2027" /></div>
-          <div class="field"><label>Lambar Gayyata (optional)</label><input type="text" id="regRef" placeholder="KUNA-1234" /></div>
-          <div class="row">
-            <button type="submit" class="btn">Aika Rijista</button>
-            <button type="button" class="btn-outline" id="waBtn">Tura Shaida WhatsApp</button>
-          </div>
-        </form>
-      </div>
-
-      <div class="card">
-        <h2>Asusun Ɗalibi & Gayyata (10%)</h2>
-        <div class="stat-grid">
-          <div class="stat"><b id="stat-points">0</b><small>Maki</small></div>
-          <div class="stat"><b id="stat-refs">0</b><small>Gayyata</small></div>
-          <div class="stat"><b id="stat-earn">0 F</b><small>Ribar 10%</small></div>
-        </div>
-        <div class="copy-row">
-          <span>Lambar gayyatarka: <b class="mono" id="my-ref-code">KUNA-0000</b></span>
-          <button type="button" class="btn-outline btn-sm" id="copyRefBtn">Kwafi Link</button>
-        </div>
-      </div>
-    </section>
-
-    <section id="tab-courses" class="hidden">
-      <div class="card">
-        <h2>Fasalolin Karatu guda 11</h2>
-        <div class="course-grid" id="courseGrid"></div>
-      </div>
-      <div class="card hidden" id="courseRoom">
-        <div class="copy-row" style="margin-bottom:8px;">
-          <h2 id="roomTitle">Darasi</h2>
-          <button type="button" class="btn-outline btn-sm" id="closeRoomBtn">Rufe</button>
-        </div>
-        <div class="feed" id="roomFeed"></div>
-        <div class="field"><textarea id="roomMsg" rows="2" placeholder="Rubuta darasi ko tambaya..."></textarea></div>
-        <div class="row">
-          <input type="text" id="roomMedia" placeholder="Link na Video / Vocal (optional)" style="flex:1; background:#071124; color:#fff; border:1px solid var(--border); border-radius:8px; padding:8px;" />
-          <button type="button" class="btn btn-sm" id="postCourseBtn">Tura</button>
-        </div>
-      </div>
-    </section>
-
-    <section id="tab-ai" class="hidden">
-      <div class="card">
-        <h2>AI Tutor</h2>
-        <div class="feed" id="aiFeed">
-          <div class="msg"><div class="meta">KUNA AI</div>Sannu! Yi tambaya game da darussan KUNA 11.</div>
-        </div>
-        <div class="row">
-          <input type="text" id="aiInput" placeholder="Rubuta tambaya..." style="flex:1; background:#071124; color:#fff; border:1px solid var(--border); border-radius:10px; padding:10px;" />
-          <button type="button" class="btn btn-sm" id="askAiBtn">Tambaya</button>
-        </div>
-      </div>
-    </section>
-
-    <section id="tab-chat" class="hidden">
-      <div class="card">
-        <h2>Tattaunawa ta Kai Tsaye</h2>
-        <div class="feed" id="chatFeed"></div>
-        <div class="row">
-          <input type="text" id="chatInput" placeholder="Rubuta saƙo..." style="flex:1; background:#071124; color:#fff; border:1px solid var(--border); border-radius:10px; padding:10px;" />
-          <button type="button" class="btn btn-sm" id="sendChatBtn">Tura</button>
-        </div>
-      </div>
-    </section>
-
-    <section id="tab-admin" class="hidden">
-      <div class="card" id="adminLoginCard">
-        <h2>Shigar Admin / Malami</h2>
-        <p class="muted">Lambar gwaji: <span class="mono">KUNA-ADMIN-2027</span></p>
-        <div class="row">
-          <input type="password" id="adminPass" placeholder="Lambar sirri" style="flex:1; background:#071124; color:#fff; border:1px solid var(--border); border-radius:10px; padding:10px;" />
-          <button type="button" class="btn btn-sm" id="adminLoginBtn">Shiga</button>
-        </div>
-      </div>
-      <div id="adminPanel" class="hidden">
-        <div class="card">
-          <h2>Ɗalibai (<span id="totalStudents">0</span>)</h2>
-          <div style="overflow-x:auto;">
-            <table>
-              <thead><tr><th>Suna</th><th>Waya</th><th>Maki</th><th>Matsayi</th><th>Aiki</th></tr></thead>
-              <tbody id="adminStudentsTable"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <nav class="bottom-nav">
-    <button type="button" class="active" data-tab="home">🏠<span>Gida</span></button>
-    <button type="button" data-tab="courses">📚<span>Karatu</span></button>
-    <button type="button" data-tab="ai">🤖<span>AI</span></button>
-    <button type="button" data-tab="chat">💬<span>Sako</span></button>
-    <button type="button" data-tab="admin">🛡️<span>Admin</span></button>
-  </nav>
-
   <script>
-    (function () {
-      const COURSES = [
-        ["tp","Token Pocket","TP"],["binance","Binance","BN"],["bybit","Bybit","BB"],
-        ["quotex","Quotex","QX"],["pocket","Pocket Option","PO"],["neolife","Neolife","NL"],
-        ["termux","Termux",">_"],["tv","TradingView","TV"],["bca","BCA Academy","BCA"],
-        ["xauusd","XAUUSD","Au"],["mt","MT4 & MT5","MT5"]
-      ];
-      const I18N = {
-        ha: { splash_sub: "Koyon Crypto, USDT & Trading (Zanguna 3 • 01/01/2027)", enter_app: "Shiga Cikin App", reg_title: "Rijista & Biyan Kuɗi" },
-        fr: { splash_sub: "Crypto, USDT & Trading (3 Trimestres • 01/01/2027)", enter_app: "Entrer dans l'App", reg_title: "Inscription & Paiement" },
-        en: { splash_sub: "Crypto, USDT & Trading (3 Terms • 01/01/2027)", enter_app: "Enter App", reg_title: "Registration & Payment" },
-        ar: { splash_sub: "أكاديمية الكريبتو و USDT (3 فصول • 01/01/2027)", enter_app: "دخول التطبيق", reg_title: "التسجيل والدفع" }
-      };
+    const ADMIN_PHONE = "22789138178";
+    const MODULES = [
+      ["TP", "TokenPocket", "Kafa wallet, kiyaye seed phrase, da tura/karɓar USDT a BEP-20, ERC-20 da TRC-20."],
+      ["BN", "Binance", "Kasuwancin Spot, P2P (siya da sayarwa), tsaro (2FA), da sarrafa asusu."],
+      ["BY", "Bybit", "Amfani da Bybit don P2P, Spot da tsarin oda."],
+      ["QX", "Quotex", "Fahimtar chart, support & resistance, da sarrafa haɗari."],
+      ["PO", "Pocket Option", "Ka'idojin lokaci, kiyaye jari, da dabarun kasuwa."],
+      ["NL", "Neolife", "Tsarin kasuwancin Neolife, sadarwa, da gina cibiyar abokan ciniki."],
+      ["TM", "Termux", "Umarnin Android CLI, sarrafa fayiloli, da kayan aikin fasaha."],
+      ["TV", "TradingView", "Zana layukan support/resistance, candlesticks, da nazarin farashi."],
+      ["BCA", "BCA Biz Connect Academy", "Haɗin gwiwa, koyon fasaha, da gina al'umma mai ƙarfi."],
+      ["XAU", "XAUUSD", "Nazarin kasuwar zinare (Gold), volatility, da sarrafa lot size."],
+      ["MT", "MT4 & MT5", "Kafa asusu, buɗe oda, saka Stop Loss (SL) da Take Profit (TP)."]
+    ];
 
-      let state = {};
-      try { state = JSON.parse(localStorage.getItem("kuna_state") || "{}"); } catch (e) { state = {}; }
-      state.students = state.students || [];
-      state.messages = state.messages || {};
-      state.chat = state.chat || [];
-      let currentCourse = null;
-
-      function save() { try { localStorage.setItem("kuna_state", JSON.stringify(state)); } catch (e) {} }
-      function closeSplash() { const s = document.getElementById("splash"); if (s) s.style.display = "none"; }
-
-      function showTab(name) {
-        ["home","courses","ai","chat","admin"].forEach(t => {
-          document.getElementById("tab-" + t).classList.toggle("hidden", t !== name);
-        });
-        document.querySelectorAll("nav.bottom-nav button").forEach(b => {
-          b.classList.toggle("active", b.getAttribute("data-tab") === name);
-        });
-      }
-
-      function renderStats() {
-        const me = state.students.find(s => s.id === state.currentUserId);
-        const badge = document.getElementById("acc-badge");
-        if (!me) return;
-        document.getElementById("header-user").textContent = me.name;
-        document.getElementById("my-ref-code").textContent = me.myRef;
-        document.getElementById("stat-points").textContent = me.points || 0;
-        document.getElementById("stat-refs").textContent = me.invited || 0;
-        document.getElementById("stat-earn").textContent = ((me.invited || 0) * 1000) + " F";
-        badge.textContent = me.approved ? "An amince ✓" : "Ana jiran Admin";
-        badge.className = "badge " + (me.approved ? "ok" : "");
-      }
-
-      function renderAdmin() {
-        document.getElementById("totalStudents").textContent = state.students.length;
-        document.getElementById("adminStudentsTable").innerHTML = state.students.map(s => `
-          <tr>
-            <td>${s.name}</td><td>${s.phone}</td><td>${s.points || 0}</td>
-            <td>${s.approved ? "OK" : "Jiran"}</td>
-            <td><button type="button" class="btn btn-sm btn-success" data-approve="${s.id}">${s.approved ? "Rufe" : "Amince"}</button></td>
-          </tr>
-        `).join("");
-      }
-
-      function renderCourses() {
-        document.getElementById("courseGrid").innerHTML = COURSES.map(([id, name, code]) => `
-          <div class="course-item" data-course="${id}" data-cname="${name}">
-            <div class="course-icon">${code}</div>
-            <h3>${name}</h3>
-          </div>
-        `).join("");
-      }
-
-      function openCourse(id, name) {
-        const me = state.students.find(s => s.id === state.currentUserId);
-        const adminOpen = !document.getElementById("adminPanel").classList.contains("hidden");
-        if ((!me || !me.approved) && !adminOpen) {
-          alert("Sai an amince da rijistarka (ko ka shiga Demo/Admin) kafin buɗe darasi.");
-          return;
-        }
-        currentCourse = id;
-        document.getElementById("roomTitle").textContent = name;
-        document.getElementById("courseRoom").classList.remove("hidden");
-        const list = state.messages[id] || [];
-        document.getElementById("roomFeed").innerHTML = list.length
-          ? list.map(m => `<div class="msg"><div class="meta">${m.sender}</div>${m.text}${m.media ? `<br/><a href="${m.media}" target="_blank" style="color:var(--gold-light)">▶ Buɗe Video/Vocal</a>` : ""}</div>`).join("")
-          : `<p class="muted">Babu darasi tukuna.</p>`;
-      }
-
-      document.getElementById("enterBtn").onclick = closeSplash;
-      document.getElementById("demoBtn").onclick = function () {
-        const demo = { id: 999999, name: "Ɗalibin Gwaji (Demo)", phone: "89138178", code: "DEMO", myRef: "KUNA-DEMO", approved: true, points: 3, invited: 3 };
-        if (!state.students.some(s => s.id === 999999)) state.students.push(demo);
-        state.currentUserId = 999999;
-        save();
-        renderStats();
-        renderAdmin();
-        closeSplash();
-        showTab("courses");
-      };
-
-      document.getElementById("langSelect").onchange = function (e) {
-        const lang = e.target.value;
-        document.documentElement.lang = lang;
-        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-        const d = I18N[lang] || I18N.ha;
-        document.querySelectorAll("[data-i18n]").forEach(el => {
-          const k = el.getAttribute("data-i18n");
-          if (d[k]) el.textContent = d[k];
-        });
-      };
-
-      document.querySelectorAll("nav.bottom-nav button").forEach(b => {
-        b.onclick = () => showTab(b.getAttribute("data-tab"));
-      });
-
-      document.getElementById("regForm").onsubmit = function (e) {
-        e.preventDefault();
-        const name = document.getElementById("regName").value.trim();
-        const phone = document.getElementById("regPhone").value.trim();
-        const code = document.getElementById("regCode").value.trim();
-        const refBy = document.getElementById("regRef").value.trim();
-        const st = { id: Date.now(), name, phone, code, myRef: "KUNA-" + Math.floor(1000 + Math.random()*9000), refBy, approved: false, points: 0, invited: 0 };
-        state.students.push(st);
-        state.currentUserId = st.id;
-        save();
-        renderStats();
-        renderAdmin();
-        alert("An ajiye rijista. Danna 'Gwaji Kai Tsaye (Demo)' ko Admin don gwada darussa nan take.");
-      };
-
-      document.getElementById("waBtn").onclick = function () {
-        const n = document.getElementById("regName").value || "Sabon Ɗalibi";
-        window.open("https://wa.me/22789138178?text=" + encodeURIComponent("Sannu Admin KUNA, ni ne " + n + " na turo shaidar biya."), "_blank");
-      };
-
-      document.getElementById("copyRefBtn").onclick = function () {
-        const url = location.origin + location.pathname + "?ref=" + document.getElementById("my-ref-code").textContent;
-        navigator.clipboard?.writeText(url);
-        alert("An kwafi: " + url);
-      };
-
-      document.getElementById("courseGrid").onclick = function (e) {
-        const card = e.target.closest("[data-course]");
-        if (card) openCourse(card.getAttribute("data-course"), card.getAttribute("data-cname"));
-      };
-      document.getElementById("closeRoomBtn").onclick = () => document.getElementById("courseRoom").classList.add("hidden");
-      document.getElementById("postCourseBtn").onclick = function () {
-        if (!currentCourse) return;
-        const text = document.getElementById("roomMsg").value.trim();
-        const media = document.getElementById("roomMedia").value.trim();
-        if (!text && !media) return;
-        state.messages[currentC
+    const LANGS = {
+      ha: {
+        dir: "ltr",
+        title: "Kamporito USDT Niger Academy (KUNA)",
+        sub: "Rajista: 01/01/2027 • 10,000 FCFA / $16 USDT BEP-20 • Zanguna 3",
+        hero: "Makarantar USDT, P2P, XAUUSD & Fasaha",
+        desc: "Ba mai damar karatu sai da izini, biyan kuɗin rajista (10,000 FCFA / $16 USDT), da Access Code.",
+        loginTitle: "A) Shiga Makaranta (Access Code)",
+        loginBtn: "Shiga",
+        regTitle: "B) Sabon Rajista & Biyan Kuɗi",
+        regBtn: "Tura Rajista & Shaidar Biya zuwa WhatsApp Admin",
+        logout: "Fita",
+        guest: "Baƙo",
+        examLbl: "Makin Jarabawa",
+        refPtsLbl: "Makin Gayyata",
+        totalLbl: "Jimlar Maki",
+        bonusLbl: "Ribar Gayyata (10%)",
+        tCourses: "Fasaloli 11",
+        tCalendar: "Zanguna & Zakaru 10",
+        tRef: "Gayyata (10%)",
+        tChat: "Tattaunawa & AI",
+        tAdmin: "Admin & Malamai"
+      },
+      fr: {
+        dir: "ltr",
+        title: "Académie Kamporito USDT Niger (KUNA)",
+        sub: "Inscription : 01/01/2027 • 10 000 FCFA / 16 $ USDT BEP-20 • 3 Trimestres",
+        hero: "Formation USDT, P2P, XAUUSD & Tech",
+        desc: "Accès réservé après paiement (10 000 FCFA / 16 $ USDT) et validation du code d'accès.",
+        loginTitle: "A) Connexion (Code d'accès)",
+        loginBtn: "Entrer",
+        regTitle: "B) Nouvelle Inscription & Paiement",
+        regBtn: "Envoyer Inscription & Preuve sur WhatsApp",
+        logout: "Déconnexion",
+        guest: "Invité",
+        examLbl: "Points Examen",
+        refPtsLbl: "Points Parrainage",
+        totalLbl: "Total Points",
+        bonusLbl: "Gain Parrainage (10%)",
+        tCourses: "11 Modules",
+        tCalendar: "Trimestres & Top 10",
+        tRef: "Parrainage (10%)",
+        tChat: "Chat & IA",
+        tAdmin: "Admin & Profs"
+      },
+      ar: {
+        dir: "rtl",
+        title: "أكاديمية كمفوري USDT النيجر (KUNA)",
+        sub: "التسجيل: 01/01/2027 • 10,000 فرنك / 16$ BEP-20 • 3 فصول",
+        hero: "أكاديمية تعليم USDT و P2P و XAUUSD والتقنية",
+        desc: "الدخول متاح فقط بعد دفع الرسوم (10,000 فرنك / 16$ BEP-20) وتفعيل رمز الوصول.",
+        loginTitle: "أ) تسجيل الدخول (رمز الوصول)",
+        loginBtn: "دخول",
+        regTitle: "ب) تسجيل جديد والدفع",
+        regBtn: "إرسال التسجيل والإثبات عبر واتساب"
