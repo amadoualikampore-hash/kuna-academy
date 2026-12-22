@@ -1,0 +1,21 @@
+{
+  "name": "Kamporito USDT Niger Academy (KUNA)",
+  "short_name": "KUNA Academy",
+  "start_url": "/kuna-academy/",
+  "scope": "/kuna-academy/",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#d4af37",
+  "icons": [
+    {
+      "src": "1796911277267.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "1796911282702.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
