@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>KUNA Mini App — Kamporito USDT Niger Academy</title>
+  <title>Kamporito USDT Niger Academy (KUNA)</title>
   <meta name="theme-color" content="#0b1220" />
-  <meta name="description" content="KUNA - Makarantar USDT, P2P, Forex da XAUUSD ta Nijar" />
+  <meta name="description" content="KUNA - Makarantar koyon USDT, P2P, Crypto Wallets da Forex/XAUUSD a Nijar." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
@@ -18,920 +18,320 @@
             slateDark: '#0b1220',
             slateCard: '#131d31',
             slateSoft: '#1e2c47',
-            goldKuna: '#f5b942'
+            gold: '#d4af37',
+            goldLight: '#f3d266',
+            goldDark: '#9e7f1b',
+            emeraldKuna: '#10b981'
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Arabic', 'system-ui', 'sans-serif']
           }
         }
       }
     };
   </script>
   <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
-      font-family: 'Inter', 'Cairo', sans-serif;
-      background: #0b1220;
-      color: #f8fafc;
-      padding-bottom: 84px;
-      -webkit-tap-highlight-color: transparent;
+      background: radial-gradient(circle at top right, #1a2742 0%, #0b1220 50%, #070c16 100%);
+      color: #f1f5f9;
+      min-height: 100vh;
+      font-family: 'Inter', 'Noto Sans Arabic', system-ui, sans-serif;
     }
-    [dir="rtl"] body { font-family: 'Cairo', 'Inter', sans-serif; }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
+    html[dir="rtl"] body {
+      font-family: 'Noto Sans Arabic', 'Inter', system-ui, sans-serif;
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #f3d266 0%, #d4af37 50%, #9e7f1b 100%);
+    }
+    .gold-text {
+      background: linear-gradient(135deg, #fde68a 0%, #d4af37 60%, #b48a1c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .glass-card {
+      background: rgba(19, 29, 49, 0.88);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      backdrop-filter: blur(10px);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .tab-active {
+      color: #f3d266 !important;
+      background: rgba(212, 175, 55, 0.14);
+      border-top: 2px solid #d4af37;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade { animation: fadeIn 0.22s ease-out; }
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      transition: all 0.25s ease;
+    }
   </style>
 </head>
-<body class="min-h-screen bg-slateDark text-slate-100">
-  <!-- Sanarwar Admin -->
-  <div id="announcementBar" class="hidden bg-amber-500/15 border-b border-amber-400/40 text-amber-200 px-4 py-2 text-xs text-center">
-    <span id="announcementText"></span>
-  </div>
+<body class="pb-24">
 
-  <!-- Header mai Logo -->
-  <header class="sticky top-0 z-30 bg-slateDark/95 backdrop-blur border-b border-slate-800 px-4 py-3">
-    <div class="max-w-4xl mx-auto flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <img
-          src="1796911277267.jpg"
-          alt="KUNA Logo"
-          class="w-10 h-10 rounded-full object-cover border border-amber-400/60 shrink-0"
-          onerror="this.style.display='none'; document.getElementById('logoFallback').classList.remove('hidden');"
-        />
-        <div id="logoFallback" class="hidden w-10 h-10 rounded-full bg-amber-400/20 border border-amber-400/60 text-amber-300 font-bold flex items-center justify-center shrink-0">
-          K
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden px-4 py-2.5 rounded-xl bg-slateCard border border-gold text-goldLight text-sm font-semibold shadow-2xl"></div>
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-40 glass-card border-b border-gold/25">
+    <div class="max-w-3xl mx-auto px-3 py-3">
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <!-- Brand Logo Emblem -->
+          <div class="w-10 h-10 rounded-xl gold-gradient flex items-center justify-center shadow-lg shrink-0">
+            <svg viewBox="0 0 24 24" class="w-6 h-6 text-slateDark" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 2L3 7l9 5 9-5-9-5z" stroke-linejoin="round"/>
+              <path d="M3 12l9 5 9-5M3 17l9 5 9-5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-sm sm:text-base font-extrabold leading-tight gold-text">Kamporito USDT Niger Academy</h1>
+            <p id="subtitleText" class="text-[11px] text-slate-300 leading-tight">KUNA — Ilimin Crypto, P2P & Forex</p>
+          </div>
         </div>
-        <div class="min-w-0">
-          <h1 id="brandTitle" class="text-sm font-bold text-amber-300 truncate">Kamporito USDT Niger Academy</h1>
-          <p id="brandSub" class="text-[11px] text-slate-400 truncate">KUNA • 01/01/2027 • 10,000 FCFA</p>
+
+        <!-- 4-Language Switcher -->
+        <div class="flex items-center gap-1 bg-slateDark/80 border border-gold/30 rounded-lg p-1 shrink-0">
+          <button onclick="setLanguage('ha')" id="lang-ha" class="px-1.5 py-1 text-[10px] font-bold rounded transition">HA</button>
+          <button onclick="setLanguage('ar')" id="lang-ar" class="px-1.5 py-1 text-[10px] font-bold rounded transition">AR</button>
+          <button onclick="setLanguage('fr')" id="lang-fr" class="px-1.5 py-1 text-[10px] font-bold rounded transition">FR</button>
+          <button onclick="setLanguage('en')" id="lang-en" class="px-1.5 py-1 text-[10px] font-bold rounded transition">EN</button>
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button id="installBtn" class="hidden bg-amber-400/15 text-amber-300 border border-amber-400/40 text-[11px] px-2 py-1.5 rounded-lg font-semibold">
-          App
-        </button>
-        <select id="langSelect" aria-label="Language" class="bg-slateCard border border-slate-700 text-xs rounded-lg px-2 py-1.5 text-slate-100">
-          <option value="ha">HA</option>
-          <option value="ar">AR</option>
-          <option value="fr">FR</option>
-          <option value="en">EN</option>
-        </select>
-        <button id="openAdminBtn" class="bg-slateSoft hover:bg-slate-700 border border-slate-700 text-xs px-2.5 py-1.5 rounded-lg">
-          Admin
-        </button>
+      <!-- Opening Badge & Live Announcement -->
+      <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gold/15 border border-gold/40 text-goldLight font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emeraldKuna animate-pulse"></span>
+          <span data-i18n="regBadge">Rajista na budewa: 01/01/2027</span>
+        </span>
+        <span id="countdownChip" class="text-slate-300 font-medium"></span>
+      </div>
+      <div id="announcementBar" class="mt-2 hidden px-3 py-1.5 rounded-lg bg-emeraldKuna/15 border border-emeraldKuna/30 text-emerald-200 text-xs flex items-center gap-2">
+        <span>📢</span>
+        <span id="announcementText"></span>
       </div>
     </div>
   </header>
 
-  <main class="max-w-4xl mx-auto px-4 py-5 space-y-5">
-    <!-- TAB 1: HOME -->
-    <section id="tab-home" class="tab-panel active space-y-4">
-      <div class="bg-gradient-to-br from-slateCard to-slateSoft border border-slate-800 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div class="space-y-1.5">
-          <span class="inline-block text-[11px] uppercase tracking-wider bg-amber-400/15 text-amber-300 border border-amber-400/30 px-2.5 py-0.5 rounded-full">
-            KUNA Mini App • 10% Ref + 1 Pt
-          </span>
-          <h2 id="heroTitle" class="text-xl font-bold">Koyi USDT, P2P, Forex da XAUUSD</h2>
-          <p id="heroDesc" class="text-xs sm:text-sm text-slate-300">
-            Kuɗin shiga: 10,000 FCFA (~$16 USDT BEP-20) • MyNita, Amanata, Wave • Buɗewa: 01/01/2027.
-          </p>
-        </div>
-        <div class="bg-slateDark/80 border border-slate-700 rounded-xl px-4 py-3 text-center shrink-0 min-w-[145px]">
-          <div class="text-[11px] text-slate-400" id="countdownLabel">Lokacin buɗewa</div>
-          <div id="countdownText" class="text-sm font-bold text-amber-300 mt-0.5">01/01/2027</div>
-        </div>
-      </div>
+  <!-- Main Content Container -->
+  <main class="max-w-3xl mx-auto px-3 pt-4 space-y-4">
 
-      <!-- Quick Stats -->
-      <div class="grid grid-cols-4 gap-2.5 text-center">
-        <div class="bg-slateCard border border-slate-800 rounded-xl p-3">
-          <div class="text-[10px] text-slate-400" id="statFeeLabel">Kuɗin Shiga</div>
-          <div class="text-xs sm:text-sm font-bold text-amber-300 mt-0.5">10,000 F</div>
-        </div>
-        <div class="bg-slateCard border border-slate-800 rounded-xl p-3">
-          <div class="text-[10px] text-slate-400" id="statRefLabel">Lada</div>
-          <div class="text-xs sm:text-sm font-bold text-emerald-300 mt-0.5">10%</div>
-        </div>
-        <div class="bg-slateCard border border-slate-800 rounded-xl p-3">
-          <div class="text-[10px] text-slate-400" id="statPtsLabel">Maki</div>
-          <div id="refPointsCount" class="text-xs sm:text-sm font-bold text-sky-300 mt-0.5">0</div>
-        </div>
-        <div class="bg-slateCard border border-slate-800 rounded-xl p-3">
-          <div class="text-[10px] text-slate-400" id="statRegLabel">Rajistoci</div>
-          <div id="regCountHome" class="text-xs sm:text-sm font-bold text-slate-100 mt-0.5">0</div>
-        </div>
-      </div>
-
-      <!-- USDT BEP-20 & Terms Info -->
-      <div class="grid sm:grid-cols-2 gap-3">
-        <div class="bg-slateCard border border-slate-800 rounded-2xl p-4 space-y-2">
-          <div class="text-xs font-bold text-amber-300">USDT (BEP-20) Wallet</div>
-          <div class="flex items-center gap-2">
-            <input id="walletAddr" type="text" readonly value="0x7F26334f588cBE22C4212C0F27F23dC8078b88cb" class="flex-1 bg-slateDark border border-slate-700 rounded-lg px-2.5 py-1.5 text-[11px] text-slate-200" />
-            <button id="copyWalletBtn" type="button" class="bg-slateSoft hover:bg-slate-700 border border-slate-600 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold">Kwafi</button>
+    <!-- ==================== TAB 1: RAJISTA DA BIYA ==================== -->
+    <section id="tab-register" class="animate-fade space-y-4">
+      <!-- Hero Banner -->
+      <div class="glass-card rounded-2xl p-4 border border-gold/30 shadow-xl">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <p class="text-[11px] uppercase tracking-wider text-goldLight font-bold" data-i18n="welcomeLabel">Barka da zuwa KUNA</p>
+            <h2 class="text-lg sm:text-xl font-extrabold text-white mt-0.5" data-i18n="heroTitle">Yi Rajista ka Fara Karatu a 2027</h2>
+            <p class="text-xs text-slate-300 mt-1" data-i18n="heroDesc">Koyi USDT, P2P, TokenPocket, Binance, Bybit, TradingView da XAUUSD cikin tsari.</p>
           </div>
-          <p class="text-[11px] text-slate-400">MyNita: 89138178 • Amanata: 84970557 • Wave</p>
-        </div>
-
-        <div class="bg-slateCard border border-slate-800 rounded-2xl p-4 space-y-1.5">
-          <div class="text-xs font-bold text-amber-300">Tsarin Karatu (3 Terms)</div>
-          <p class="text-[11px] text-slate-300">Zango 3 × watanni 3 • Jarrabawa & hutu na wata 1 • Kyautar Top 10.</p>
-          <p class="text-[11px] text-slate-400">Kowane gayyata: 10% bonus + 1 point.</p>
+          <div class="bg-slateDark/90 border border-gold/40 rounded-xl px-4 py-2.5 text-center shrink-0">
+            <div class="text-[10px] text-slate-400 font-semibold" data-i18n="feeLabel">Kuɗin Rajista</div>
+            <div class="text-lg font-extrabold gold-text">10,000 FCFA</div>
+            <div class="text-[11px] text-emeraldKuna font-bold">≈ $16 USDT (BEP-20)</div>
+          </div>
         </div>
       </div>
 
-      <!-- Referral Card -->
-      <div class="bg-slateCard border border-slate-800 rounded-2xl p-4 space-y-3">
+      <!-- Student Status Card (shown after registration) -->
+      <div id="studentProfileCard" class="hidden glass-card rounded-2xl p-4 border border-emeraldKuna/40 space-y-2">
         <div class="flex items-center justify-between gap-2">
-          <h3 id="refTitle" class="font-bold text-sm text-amber-300">Link ɗin Gayyata (Lada 10% + 1 Pt)</h3>
-          <span class="text-[11px] text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded-full">
-            Refs: <strong id="refHitsCount">0</strong>
-          </span>
+          <div>
+            <p class="text-[11px] text-emeraldKuna font-bold uppercase" data-i18n="yourProfile">Bayanin Dalibi</p>
+            <h3 id="profileName" class="text-base font-bold text-white"></h3>
+            <p id="profilePhone" class="text-xs text-slate-300"></p>
+          </div>
+          <span id="profileStatusBadge" class="px-2.5 py-1 rounded-full text-[11px] font-bold"></span>
         </div>
-        <p id="refDesc" class="text-xs text-slate-300">Raba link ɗinka don samun 10% na kuɗin shiga da maki 1 ga kowane ɗalibi.</p>
-        <div class="flex gap-2">
-          <input id="refCodeInput" type="text" placeholder="Lambar ka (KUNA01)" class="w-28 bg-slateDark border border-slate-700 rounded-xl px-3 py-2 text-xs" />
-          <input id="refLinkInput" type="text" readonly class="flex-1 bg-slateDark border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200" />
-          <button id="copyRefBtn" type="button" class="bg-amber-400 hover:bg-amber-300 text-slate-950 px-3 py-2 rounded-xl text-xs font-bold">
-            Kwafi
-          </button>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-700/70 text-xs">
+          <span><span class="text-slate-400" data-i18n="yourRefCode">Lambar Gayyacinka:</span> <strong id="profileRefCode" class="text-goldLight font-mono"></strong></span>
+          <button onclick="copyText(document.getElementById('profileRefCode').textContent)" class="px-2.5 py-1 rounded-lg bg-gold/20 text-goldLight border border-gold/40 font-semibold text-[11px]" data-i18n="copyBtn">Kwafi</button>
         </div>
       </div>
-    </section>
 
-    <!-- TAB 2: REGISTER -->
-    <section id="tab-register" class="tab-panel space-y-4">
-      <form id="regForm" class="bg-slateCard border border-slate-800 rounded-2xl p-5 space-y-3">
-        <h3 id="regTitle" class="font-bold text-base text-amber-300">Rajistar Ɗalibi</h3>
-        <input id="stuName" type="text" required placeholder="Cikakken suna" class="w-full bg-slateDark border border-slate-700 rounded-xl px-3 py-2.5 text-sm" />
-        <input id="stuPhone" type="tel" required placeholder="Lambar waya (MyNita / Amanata / Wave)" class="w-full bg-slateDark border border-slate-700 rounded-xl px-3 py-2.5 text-sm" />
-        <input id="stuAccessCode" type="text" required placeholder="Access Code (misali: KUNA-2027)" class="w-full bg-slateDark border border-slate-700 rounded-xl px-3 py-2.5 text-sm" />
-        <input id="stuRef" type="text" placeholder="Lambar mai gayyata (Ref)" class="w-full bg-slateDark border border-slate-700 rounded-xl px-3 py-2.5 text-sm" />
-        <div class="grid sm:grid-cols-2 gap-2.5">
-          <select id="stuPay" class="w-full bg-slateDark border border-slate-700 rounded-xl px-3 py-2.5 text-sm">
-            <option value="MyNita">MyNita (89138178)</option>
-            <option value="Amanata">Amanata (84970557)</option>
-            <option value="Wave">Wave</option>
-            <option value="USDT BEP-20">USDT ($16 BEP-20)</option>
-          </select>
-          <select id="stuManager" class="w-full bg-slateDark border border-slate-700 rounded-xl px-3 py-2.5 text-sm">
-            <option value="22789138178">WhatsApp: 89138178</option>
-            <option value="22784970557">WhatsApp: 84970557</option>
-          </select>
-        </div>
-        <button type="submit" id="regBtn" class="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold py-2.5 rounded-xl text-sm">
-          Tura Rajista (Sheets + WhatsApp)
-        </button>
-        <p id="regStatus" class="text-xs text-emerald-300"></p>
-      </form>
-    </section>
-
-    <!-- TAB 3: LESSONS -->
-    <section id="tab-lessons" class="tab-panel space-y-3">
-      <div class="bg-slateCard border border-slate-800 rounded-2xl p-5 space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <h3 id="lessonsTitle" class="font-bold text-base text-amber-300">Darussa 11 na KUNA</h3>
-          <span id="lessonProgress" class="text-xs text-slate-400">0 / 11</span>
-        </div>
-        <div id="lessonsGrid" class="grid sm:grid-cols-2 gap-2.5 text-xs"></div>
-      </div>
-    </section>
-
-    <!-- TAB 4: AI CHAT -->
-    <section id="tab-ai" class="tab-panel space-y-3">
-      <div class="bg-slateCard border border-slate-800 rounded-2xl p-5 space-y-3">
-        <h3 id="aiTitle" class="font-bold text-base text-amber-300">Mataimakin AI na KUNA</h3>
-        <div class="flex flex-wrap gap-1.5 text-[11px]">
-          <button type="button" data-q="Kuɗin shiga nawa ne?" class="ai-chip bg-slateSoft hover:bg-slate-700 px-2.5 py-1 rounded-full text-slate-200">Kuɗi / Fee</button>
-          <button type="button" data-q="Yaya lada 10% da maki suke?" class="ai-chip bg-slateSoft hover:bg-slate-700 px-2.5 py-1 rounded-full text-slate-200">10% + Maki</button>
-          <button type="button" data-q="Mene ne tsarin terms da darussa 11?" class="ai-chip bg-slateSoft hover:bg-slate-700 px-2.5 py-1 rounded-full text-slate-200">Terms & 11</button>
-        </div>
-        <div id="aiMessages" class="bg-slateDark border border-slate-800 rounded-xl p-3 h-64 overflow-y-auto space-y-2 text-xs"></div>
-        <form id="aiForm" class="flex gap-2">
-          <input id="aiInput" type="text" placeholder="Tambayi game da kuɗi, rajista, darussa, biya..." class="flex-1 bg-slateDark border border-slate-700 rounded-xl px-3 py-2 text-sm" />
-          <button id="aiSendBtn" type="submit" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-4 py-2 rounded-xl text-sm">
-            Aika
+      <!-- Registration Form -->
+      <div class="glass-card rounded-2xl p-4 space-y-3">
+        <h3 class="text-base font-bold text-goldLight flex items-center gap-2">
+          <span>📝</span> <span data-i18n="regFormTitle">Fom ɗin Rajistar Dalibi</span>
+        </h3>
+        <form id="registrationForm" class="space-y-3" onsubmit="handleRegistration(event)">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="fullNameLabel">Cikakken Suna</label>
+            <input type="text" id="regName" required placeholder="Misali: Musa Ibrahim" class="w-full rounded-xl bg-slateDark border border-slate-700 focus:border-gold px-3.5 py-2.5 text-sm text-white outline-none" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="phoneLabel">Lambar Waya (WhatsApp)</label>
+              <input type="tel" id="regPhone" required placeholder="+227 89 XX XX XX" class="w-full rounded-xl bg-slateDark border border-slate-700 focus:border-gold px-3.5 py-2.5 text-sm text-white outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="pinLabel">Lambar Sirri (Access Code)</label>
+              <input type="password" id="regPin" required minlength="4" placeholder="****" class="w-full rounded-xl bg-slateDark border border-slate-700 focus:border-gold px-3.5 py-2.5 text-sm text-white outline-none" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="refInputLabel">Lambar Gayyaci (Ba dole ba ne)</label>
+            <input type="text" id="regRef" placeholder="KUNA-XXXX" class="w-full rounded-xl bg-slateDark border border-slate-700 focus:border-gold px-3.5 py-2.5 text-sm text-white outline-none uppercase" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl gold-gradient text-slateDark font-extrabold text-sm shadow-lg active:scale-[0.99] transition" data-i18n="saveRegBtn">
+            Ajiye Rajista & Samar da Lambar Gayyaci
           </button>
         </form>
       </div>
-    </section>
-  </main>
 
-  <!-- Mini App Bottom Navigation -->
-  <nav class="fixed bottom-0 inset-x-0 z-30 bg-slateDark/95 backdrop-blur border-t border-slate-800">
-    <div class="max-w-4xl mx-auto grid grid-cols-4 text-[11px]">
-      <button data-tab="home" class="nav-btn py-2.5 flex flex-col items-center gap-0.5 text-amber-300 font-semibold">
-        <span>🏠</span><span id="navHome">Gida</span>
-      </button>
-      <button data-tab="register" class="nav-btn py-2.5 flex flex-col items-center gap-0.5 text-slate-400">
-        <span>📝</span><span id="navReg">Rajista</span>
-      </button>
-      <button data-tab="lessons" class="nav-btn py-2.5 flex flex-col items-center gap-0.5 text-slate-400">
-        <span>📚</span><span id="navLessons">Darussa</span>
-      </button>
-      <button data-tab="ai" class="nav-btn py-2.5 flex flex-col items-center gap-0.5 text-slate-400">
-        <span>🤖</span><span id="navAi">AI</span>
-      </button>
-    </div>
-  </nav>
+      <!-- Payment Methods -->
+      <div class="glass-card rounded-2xl p-4 space-y-3">
+        <h3 class="text-base font-bold text-goldLight flex items-center gap-2">
+          <span>💳</span> <span data-i18n="paymentTitle">Hanyoyin Biyan Kuɗi (10,000 FCFA / $16)</span>
+        </h3>
 
-  <!-- Admin Modal -->
-  <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-    <div class="bg-slateCard border border-slate-700 rounded-2xl w-full max-w-md p-5 space-y-3 max-h-[88vh] overflow-y-auto">
-      <div class="flex items-center justify-between">
-        <h3 class="font-bold text-amber-300">Admin Panel (PIN: 2027)</h3>
-        <button id="closeAdminBtn" class="text-slate-400 hover:text-white text-sm">✕</button>
-      </div>
-      <div id="adminAuthBox" class="space-y-2">
-        <input id="adminPinInput" type="password" placeholder="Shigar da PIN" class="w-full bg-slateDark border border-slate-700 rounded-xl px-3 py-2 text-sm" />
-        <button id="adminLoginBtn" class="w-full bg-amber-400 text-slate-950 font-bold py-2 rounded-xl text-sm">Buɗe</button>
-      </div>
-      <div id="adminPanelBox" class="hidden space-y-3">
-        <textarea id="adminAnnInput" rows="2" placeholder="Rubuta sanarwa ga ɗalibai..." class="w-full bg-slateDark border border-slate-700 rounded-xl px-3 py-2 text-xs"></textarea>
-        <div class="flex gap-2">
-          <button id="saveAnnBtn" class="flex-1 bg-emerald-500 text-slate-950 font-bold py-2 rounded-xl text-xs">Ajiye Sanarwa</button>
-          <button id="clearAnnBtn" class="bg-slateSoft border border-slate-600 px-3 py-2 rounded-xl text-xs">Goge</button>
-        </div>
-
-        <div class="border-t border-slate-800 pt-3 space-y-2">
-          <div class="text-xs font-semibold text-amber-300">Nada Malami / Admin</div>
-          <div class="flex gap-2">
-            <input id="teacherNameInput" type="text" placeholder="Sunan malami" class="flex-1 bg-slateDark border border-slate-700 rounded-xl px-3 py-1.5 text-xs" />
-            <button id="addTeacherBtn" type="button" class="bg-amber-400 text-slate-950 font-bold px-3 py-1.5 rounded-xl text-xs">Ƙara</button>
+        <!-- Mobile Money -->
+        <div class="bg-slateDark/90 rounded-xl p-3 border border-slate-700/80 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-white">MyNita / Amanata / Wave (Nijar)</span>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-emeraldKuna/20 text-emeraldKuna font-bold">10,000 FCFA</span>
           </div>
-          <div id="teachersList" class="flex flex-wrap gap-1.5 text-[11px]"></div>
+          <div class="flex items-center justify-between bg-slateCard rounded-lg px-3 py-2 border border-slate-700">
+            <span class="font-mono text-sm font-bold text-goldLight">89138178</span>
+            <button onclick="copyText('89138178')" class="px-2.5 py-1 rounded-md bg-gold/20 text-goldLight text-[11px] font-bold" data-i18n="copyBtn">Kwafi</button>
+          </div>
+          <div class="flex items-center justify-between bg-slateCard rounded-lg px-3 py-2 border border-slate-700">
+            <span class="font-mono text-sm font-bold text-goldLight">84970557</span>
+            <button onclick="copyText('84970557')" class="px-2.5 py-1 rounded-md bg-gold/20 text-goldLight text-[11px] font-bold" data-i18n="copyBtn">Kwafi</button>
+          </div>
         </div>
 
-        <div class="border-t border-slate-800 pt-3 space-y-2">
-          <div class="flex items-center justify-between text-xs">
-            <span class="font-semibold text-amber-300">Rajistoci (<span id="adminRegCount">0</span>)</span>
-            <div class="flex gap-1.5">
-              <button id="exportCsvBtn" class="bg-slateSoft border border-slate-600 px-2.5 py-1 rounded-lg">CSV</button>
-              <button id="clearRegsBtn" class="bg-rose-500/20 text-rose-300 border border-rose-500/40 px-2.5 py-1 rounded-lg">Share</button>
+        <!-- USDT BEP-20 -->
+        <div class="bg-slateDark/90 rounded-xl p-3 border border-slate-700/80 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-white">USDT (BEP-20 / BSC Network)</span>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-gold/20 text-goldLight font-bold">$16 USDT</span>
+          </div>
+          <div class="flex items-center justify-between gap-2 bg-slateCard rounded-lg px-3 py-2 border border-slate-700">
+            <span id="usdtAddress" class="font-mono text-[11px] text-goldLight truncate">0xKUNA2027BEP20SampleWalletReplaceByAdmin</span>
+            <button onclick="copyText(document.getElementById('usdtAddress').textContent)" class="px-2.5 py-1 rounded-md bg-gold/20 text-goldLight text-[11px] font-bold shrink-0" data-i18n="copyBtn">Kwafi</button>
+          </div>
+          <p class="text-[10px] text-slate-400" data-i18n="usdtNote">⚠️ Adireshin samfuri ne — Admin zai sabunta shi kafin 01/01/2027.</p>
+        </div>
+
+        <!-- Proof of Payment Upload -->
+        <div class="bg-slateDark/90 rounded-xl p-3 border border-gold/30 space-y-2">
+          <label class="block text-xs font-bold text-white" data-i18n="uploadProofLabel">Ɗora Shaidar Biya (Screenshot)</label>
+          <input type="file" id="proofInput" accept="image/*" onchange="handleProofUpload(event)" class="block w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-gold file:text-slateDark" />
+          <div id="proofPreviewWrap" class="hidden pt-2 space-y-2">
+            <img id="proofPreviewImg" alt="Payment Proof" class="w-full max-h-56 object-contain rounded-xl border border-gold/30 bg-black/40" />
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-slate-300" data-i18n="statusLabel">Matsayi:</span>
+              <span id="proofStatusBadge" class="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 font-bold text-[11px]" data-i18n="pendingStatus">Ana Jiran Tabbatarwa</span>
             </div>
           </div>
-          <div id="adminRegsList" class="space-y-1.5 text-[11px] max-h-44 overflow-y-auto"></div>
         </div>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <script>
-    const SHEETS_WEBHOOK_URL = 'SAKA_WEB_APP_URL_DINKA_A_NAN';
-    const USDT_BEP20_ADDRESS = '0x7F26334f588cBE22C4212C0F27F23dC8078b88cb';
+    <!-- ==================== TAB 2: DARUSSA 11 ==================== -->
+    <section id="tab-courses" class="hidden animate-fade space-y-4">
+      <!-- Progress Summary -->
+      <div class="glass-card rounded-2xl p-4 flex items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-extrabold text-goldLight" data-i18n="coursesTitle">Darussa 11 na KUNA</h2>
+          <p class="text-xs text-slate-300" data-i18n="coursesSubtitle">Danna kowane darasi don karatu, bidiyo da murya.</p>
+        </div>
+        <div class="text-right shrink-0">
+          <div id="progressText" class="text-sm font-extrabold text-emeraldKuna">0 / 11</div>
+          <div class="w-24 h-2 bg-slateDark rounded-full overflow-hidden mt-1 border border-slate-700">
+            <div id="progressBar" class="h-full gold-gradient transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
 
-    const LESSONS = [
-      '1. Token Pocket (BEP-20, ERC-20, TRC-20)',
-      '2. Binance P2P & Tsaro',
-      '3. Bybit & Kasuwanci',
-      '4. Quotex & Karatun Chart',
-      '5. Pocket Option & Risk Management',
-      '6. Neolife',
-      '7. Termux (Asali)',
-      '8. TradingView',
-      '9. BCA Biz Connect Academy',
-      '10. XAUUSD (Gold)',
-      '11. MT4 / MT5'
-    ];
+      <!-- Modules Grid -->
+      <div id="modulesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+    </section>
 
-    const I18N = {
-      ha: {
-        dir: 'ltr',
-        brandSub: 'KUNA • 01/01/2027 • 10,000 FCFA',
-        heroTitle: 'Koyi USDT, P2P, Forex da XAUUSD',
-        heroDesc: 'Kuɗin shiga: 10,000 FCFA (~$16 USDT BEP-20) • MyNita, Amanata, Wave • Buɗewa: 01/01/2027.',
-        countdownLabel: 'Lokacin buɗewa',
-        statFeeLabel: 'Kuɗin Shiga', statRefLabel: 'Lada', statPtsLabel: 'Maki', statRegLabel: 'Rajistoci',
-        regTitle: 'Rajistar Ɗalibi', namePh: 'Cikakken suna', phonePh: 'Lambar waya (MyNita / Amanata / Wave)',
-        codePh: 'Access Code (misali: KUNA-2027)', refPh: 'Lambar mai gayyata (Ref)',
-        regBtn: 'Tura Rajista (Sheets + WhatsApp)', refTitle: 'Link ɗin Gayyata (Lada 10% + 1 Pt)',
-        refDesc: 'Raba link ɗinka don samun 10% na kuɗin shiga da maki 1 ga kowane ɗalibi.',
-        copyBtn: 'Kwafi', lessonsTitle: 'Darussa 11 na KUNA', aiTitle: 'Mataimakin AI na KUNA',
-        aiPh: 'Tambayi game da kuɗi, rajista, darussa, biya...', aiSend: 'Aika',
-        navHome: 'Gida', navReg: 'Rajista', navLessons: 'Darussa', navAi: 'AI',
-        welcome: 'Barka da zuwa KUNA! Kuɗin shiga 10,000 FCFA (~$16 BEP-20), lada 10% + 1 point, zango 3 (watanni 3).'
-      },
-      ar: {
-        dir: 'rtl',
-        brandSub: 'كُنا • 01/01/2027 • 10,000 فرنك',
-        heroTitle: 'تعلّم USDT و P2P والفوركس و XAUUSD',
-        heroDesc: 'الرسوم: 10,000 فرنك (~$16 USDT BEP-20) • MyNita, Amanata, Wave • الافتتاح: 01/01/2027.',
-        countdownLabel: 'العد التنازلي',
-        statFeeLabel: 'الرسوم', statRefLabel: 'العمولة', statPtsLabel: 'النقاط', statRegLabel: 'المسجلون',
-        regTitle: 'تسجيل الطالب', namePh: 'الاسم الكامل', phonePh: 'رقم الهاتف (MyNita / Amanata / Wave)',
-        codePh: 'رمز الدخول (مثال: KUNA-2027)', refPh: 'رمز الدعوة (Ref)',
-        regBtn: 'إرسال التسجيل (Sheets + WhatsApp)', refTitle: 'رابط الدعوة (10% + نقطة)',
-        refDesc: 'شارك رابطك للحصول على 10% ونقطة واحدة لكل مسجل جديد.',
-        copyBtn: 'نسخ', lessonsTitle: 'الدروس الـ 11 لأكاديمية KUNA', aiTitle: 'مساعد KUNA الذكي',
-        aiPh: 'اسأل عن الرسوم، التسجيل، الدروس، الدفع...', aiSend: 'إرسال',
-        navHome: 'الرئيسية', navReg: 'التسجيل', navLessons: 'الدروس', navAi: 'الذكاء',
-        welcome: 'مرحبًا بك في KUNA! الرسوم 10,000 فرنك (~$16 BEP-20)، عمولة 10% + نقطة، 3 فصول دراسية.'
-      },
-      fr: {
-        dir: 'ltr',
-        brandSub: 'KUNA • 01/01/2027 • 10 000 FCFA',
-        heroTitle: 'Apprenez USDT, P2P, Forex et XAUUSD',
-        heroDesc: 'Frais : 10 000 FCFA (~$16 USDT BEP-20) • MyNita, Amanata, Wave • Ouverture : 01/01/2027.',
-        countdownLabel: 'Ouverture dans',
-        statFeeLabel: 'Frais', statRefLabel: 'Bonus', statPtsLabel: 'Points', statRegLabel: 'Inscrits',
-        regTitle: 'Inscription Étudiant', namePh: 'Nom complet', phonePh: 'Téléphone (MyNita / Amanata / Wave)',
-        codePh: 'Code accès (ex: KUNA-2027)', refPh: 'Code parrain (Ref)',
-        regBtn: 'Envoyer (Sheets + WhatsApp)', refTitle: 'Lien Parrainage (10% + 1 Pt)',
-        refDesc: 'Partagez votre lien pour gagner 10% et 1 point par inscription.',
-        copyBtn: 'Copier', lessonsTitle: '11 Modules KUNA', aiTitle: 'Assistant IA KUNA',
-        aiPh: 'Posez une question sur les frais, modules, paiement...', aiSend: 'Envoyer',
-        navHome: 'Accueil', navReg: 'Inscription', navLessons: 'Cours', navAi: 'IA',
-        welcome: 'Bienvenue sur KUNA ! Frais 10 000 FCFA (~$16 BEP-20), 10% + 1 pt, 3 trimestres.'
-      },
-      en: {
-        dir: 'ltr',
-        brandSub: 'KUNA • 01/01/2027 • 10,000 FCFA',
-        heroTitle: 'Learn USDT, P2P, Forex & XAUU     sch3Desc: "Pour les 10 meilleurs étudiants",
-        refListTitle: "Amis invités",
-        aiTitle: "Assistant IA KUNA",
-        aiStatus: "● Fonctionne 100% hors ligne",
-        sendBtn: "Envoyer",
-        adminLockTitle: "Espace Admin & Enseignants",
-        adminLockDesc: "Entrez le PIN admin (PIN démo : 2027).",
-        unlockBtn: "Ouvrir",
-        adminDashTitle: "Tableau de bord Admin",
-        lockBtn: "Fermer",
-        kpiStudents: "Étudiants",
-        kpiPending: "En attente",
-        kpiCompleted: "Modules",
-        announceTitle: "Annonce rapide aux étudiants",
-        publishBtn: "Publier",
-        clearBtn: "Effacer",
-        studentsListTitle: "Étudiants & Validation Paiements",
-        tabReg: "Inscription",
-        tabCourses: "Cours",
-        tabRef: "Parrainer",
-        tabAi: "IA",
-        tabAdmin: "Admin",
-        copiedToast: "Copié !",
-        regSavedToast: "Inscription enregistrée !",
-        proofSavedToast: "Preuve envoyée — en attente."
-      },
-      en: {
-        subtitle: "KUNA — Crypto, P2P & Forex Academy",
-        regBadge: "Registration opens: 01/01/2027",
-        welcomeLabel: "Welcome to KUNA",
-        heroTitle: "Register Now for 2027 Intake",
-        heroDesc: "Learn USDT, P2P, TokenPocket, Binance, Bybit, TradingView and XAUUSD.",
-        feeLabel: "Registration Fee",
-        yourProfile: "Student Profile",
-        yourRefCode: "Your Referral Code:",
-        copyBtn: "Copy",
-        regFormTitle: "Student Registration Form",
-        fullNameLabel: "Full Name",
-        phoneLabel: "Phone Number (WhatsApp)",
-        pinLabel: "Access Code (PIN)",
-        refInputLabel: "Referral Code (Optional)",
-        saveRegBtn: "Save Registration & Generate Code",
-        paymentTitle: "Payment Methods (10,000 FCFA / $16)",
-        usdtNote: "⚠️ Sample wallet address — Admin will update before 01/01/2027.",
-        uploadProofLabel: "Upload Payment Proof (Screenshot)",
-        statusLabel: "Status:",
-        pendingStatus: "Pending Approval",
-        approvedStatus: "Approved ✓",
-        rejectedStatus: "Rejected",
-        coursesTitle: "11 Official KUNA Modules",
-        coursesSubtitle: "Tap any module for text, video, and audio lessons.",
-        lessonTextTab: "Text",
-        lessonVideoTab: "Video",
-        lessonAudioTab: "Audio",
-        videoPlaceholder: "Instructors will embed the video lesson link here.",
-        audioPlaceholder: "Audio explanation (MP3) will be uploaded here.",
-        playAudioBtn: "Play Sample",
-        audioDemoToast: "Audio player activates once an MP3 is uploaded.",
-        markComplete: "Mark as Complete ✓",
-        markedCompleted: "Lesson Completed ✓",
-        refBonusLabel: "Referral Bonus: 10%",
-        refTitle: "Invite Friends, Earn 1,000 FCFA",
-        refDesc: "Earn 1,000 FCFA ($1.60) for every friend who registers with your code.",
-        totalInvited: "Invited",
-        totalBonusFcfa: "Bonus (FCFA)",
-        totalBonusUsd: "Bonus (USDT)",
-        yourLinkLabel: "Your Referral Link:",
-        addDemoRefBtn: "+ Simulate Referral",
-        scheduleTitle: "KUNA Academy Schedule",
-        sch1Title: "3 Terms",
-        sch1Desc: "3 months each term",
-        sch2Title: "Exams",
-        sch2Desc: "1-month break after each term",
-        sch3Title: "Prizes",
-        sch3Desc: "For the Top 10 students",
-        refListTitle: "Invited Friends",
-        aiTitle: "KUNA AI Assistant",
-        aiStatus: "● Works 100% offline",
-        sendBtn: "Send",
-        adminLockTitle: "Admin & Teacher Panel",
-        adminLockDesc: "Enter Admin PIN to manage students (demo PIN: 2027).",
-        unlockBtn: "Unlock",
-        adminDashTitle: "Admin Dashboard",
-        lockBtn: "Lock",
-        kpiStudents: "Students",
-        kpiPending: "Pending",
-        kpiCompleted: "Modules",
-        announceTitle: "Quick Announcement",
-        publishBtn: "Publish",
-        clearBtn: "Clear",
-        studentsListTitle: "Students & Payment Approvals",
-        tabReg: "Register",
-        tabCourses: "Courses",
-        tabRef: "Invite",
-        tabAi: "AI",
-        tabAdmin: "Admin",
-        copiedToast: "Copied!",
-        regSavedToast: "Registration saved!",
-        proofSavedToast: "Payment proof uploaded — pending approval."
-      }
-    };
+    <!-- Lesson Reader Modal / View -->
+    <div id="lessonModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="glass-card w-full max-w-2xl max-h-[92vh] rounded-t-3xl sm:rounded-3xl border border-gold/40 flex flex-col overflow-hidden animate-fade">
+        <!-- Modal Header -->
+        <div class="p-4 border-b border-slate-700/80 flex items-center justify-between gap-2 bg-slateDark/80">
+          <div class="flex items-center gap-2.5">
+            <span id="modalIcon" class="text-2xl"></span>
+            <div>
+              <h3 id="modalTitle" class="text-base font-extrabold text-goldLight leading-tight"></h3>
+              <p id="modalSubtitle" class="text-[11px] text-slate-300"></p>
+            </div>
+          </div>
+          <button onclick="closeLessonModal()" class="w-9 h-9 rounded-xl bg-slateCard border border-slate-600 text-slate-200 font-bold text-lg flex items-center justify-center">×</button>
+        </div>
 
-    // ================= 11 OFFICIAL MODULES =================
-    const MODULES = [
-      {
-        id: 1, icon: "👛", title: "TokenPocket", tag: "Wallet",
-        desc: "Ajiye crypto da USDT lafiya ba tare da rasa mabuɗin sirri ba.",
-        lesson: "TokenPocket walat ce ta hannu (non-custodial wallet) wacce ke ba ka ikon riƙe USDT (BEP-20, TRC-20) da kanka.\n\n• Mataki 1: Zazzage manhajar daga Play Store na hukuma.\n• Mataki 2: Kirkiri walat sannan ka rubuta kalmomi 12 (Seed Phrase) a takarda.\n• Mataki 3: Kada ka taɓa ba kowa kalmomin 12 ko da ya ce shi ma'aikacin kamfani ne."
-      },
-      {
-        id: 2, icon: "🟡", title: "Binance", tag: "Exchange & P2P",
-        desc: "Saye da siyar da USDT ta P2P cikin aminci a Nijar.",
-        lesson: "Binance ita ce mafi girman kasuwar crypto a duniya inda za ka iya saye da siyar da USDT ta hanyar P2P.\n\n• Tabbatar ka yi KYC (tabbatar da ainihi).\n• Kafin ka saki USDT a P2P, tabbatar kuɗin ya shigo asusunka na MyNita/Amanata/Wave ko banki.\n• Yi amfani da 2FA (Google Authenticator) don tsaro."
-      },
-      {
-        id: 3, icon: "⚫", title: "Bybit", tag: "Exchange",
-        desc: "Koyon cinikin crypto da P2P a Bybit.",
-        lesson: "Bybit wata babbar kasuwa ce mai sauƙin amfani ga masu koyon crypto da cinikin Spot/P2P.\n\n• Yana da kariya mai kyau da kuɗin ciniki (fees) masu sauƙi.\n• Fara da ƙananan kuɗi a Spot Trading kafin ka taɓa wasu fannoni masu haɗari."
-      },
-      {
-        id: 4, icon: "📈", title: "Quotex", tag: "Trading",
-        desc: "Koyon nazarin jadawali da asusun gwaji (Demo).",
-        lesson: "Quotex dandali ne na cinikin gajeren lokaci. Babbar dokar KUNA ita ce: fara da Demo Account.\n\n• Koyi yadda Candles ke motsi.\n• Gudanar da haɗari (Risk Management): Kada ka taɓa sanya dukkan jarinka a ciniki ɗaya."
-      },
-      {
-        id: 5, icon: "💹", title: "Pocket Option", tag: "Trading",
-        desc: "Fahimtar yanayin kasuwa da tsarin lokaci.",
-        lesson: "A Pocket Option, za ka iya koyon yanayin kasuwa da gwada dabarunka a Demo.\n\n• Yi amfani da Trend Lines da Support/Resistance.\n• Tsaya idan ka sami riba ko hasarar da ka ƙayyade a yini."
-      },
-      {
-        id: 6, icon: "🌿", title: "Neolife", tag: "Business",
-        desc: "Damar kasuwanci da lafiya da gina hanyar samu.",
-        lesson: "Neolife na koyar da dabarun kasuwanci, tallace-tallace da gina ƙungiya (network business) mai ɗorewa.\n\n• Fahimci kayayyakin da fa'idodinsu.\n• Yi amfani da gaskiya da kyakkyawar mu'amala wajen jawo abokan ciniki."
-      },
-      {
-        id: 7, icon: "💻", title: "Termux", tag: "Tech",
-        desc: "Koyon umarnin Linux da fasaha a wayar Android.",
-        lesson: "Termux tana mai da wayar Android ta zama kamar ƙaramar kwamfuta ta Linux.\n\n• Koyi umarnin asali: pkg update, ls, cd, mkdir.\n• Ana amfani da ita don koyo da tsaro na fasaha (ba don yaudara ba)."
-      },
-      {
-        id: 8, icon: "📊", title: "TradingView", tag: "Analysis",
-        desc: "Zana layukan bincike da fahimtar jadawalin kasuwa.",
-        lesson: "TradingView ita ce mafi kyawun manhaja don binciken kasuwa (Technical Analysis).\n\n• Koyi yadda ake duba Support & Resistance.\n• Yi amfani da Timeframes (H1, H4, Daily) don ganin babban yanayin kasuwa."
-      },
-      {
-        id: 9, icon: "🎓", title: "BCA Biz Connect Academy", tag: "Academy",
-        desc: "Hanyoyin kasuwanci na zamani da dabarun ci gaba.",
-        lesson: "BCA na taimakawa wajen haɗa ɗalibai da ilimin kasuwanci, tsara kasafin kuɗi, da kuma dabarun sadarwa a kasuwannin zamani."
-      },
-      {
-        id: 10, icon: "🥇", title: "XAUUSD (Gold)", tag: "Forex Gold",
-        desc: "Fahimtar cinikin zinare (Gold) da kula da jari.",
-        lesson: "XAUUSD yana nufin darajar Zinare idan aka kwatanta da Dalar Amurka (USD).\n\n• Zinare yana motsi da sauri sosai musamman a lokacin labaran Amurka (NFP, CPI).\n• Koyaushe yi amfani da Stop Loss da ƙaramin Lot Size."
-      },
-      {
-        id: 11, icon: "📱", title: "MT4 / MT5", tag: "Forex App",
-        desc: "Yadda ake buɗe ciniki, Stop Loss da Take Profit.",
-        lesson: "MetaTrader 4 da 5 su ne manhajojin da ake amfani da su wajen aiwatar da cinikin Forex da XAUUSD.\n\n• Koyi bambancin Buy/Sell da Lot Size.\n• Koyi sanya Stop Loss (SL) da Take Profit (TP) a kowane ciniki."
-      }
-    ];
+        <!-- Lesson Sub-tabs -->
+        <div class="flex border-b border-slate-700/80 bg-slateDark/50 text-xs font-bold">
+          <button onclick="switchLessonTab('text')" id="ltab-text" class="flex-1 py-2.5 text-center border-b-2 border-gold text-goldLight" data-i18n="lessonTextTab">Rubutu</button>
+          <button onclick="switchLessonTab('video')" id="ltab-video" class="flex-1 py-2.5 text-center border-b-2 border-transparent text-slate-400" data-i18n="lessonVideoTab">Bidiyo</button>
+          <button onclick="switchLessonTab('audio')" id="ltab-audio" class="flex-1 py-2.5 text-center border-b-2 border-transparent text-slate-400" data-i18n="lessonAudioTab">Murya</button>
+        </div>
 
-    // ================= STATE & STORAGE =================
-    let state = {
-      lang: localStorage.getItem('kuna_lang') || 'ha',
-      student: JSON.parse(localStorage.getItem('kuna_student') || 'null'),
-      completed: JSON.parse(localStorage.getItem('kuna_completed') || '[]'),
-      referrals: JSON.parse(localStorage.getItem('kuna_referrals') || JSON.stringify([
-        { name: "Ibrahim Sani", date: "2026-12-10", bonus: 1000 },
-        { name: "Amina Moussa", date: "2026-12-15", bonus: 1000 }
-      ])),
-      studentsDb: JSON.parse(localStorage.getItem('kuna_students_db') || JSON.stringify([
-        { name: "Ibrahim Sani", phone: "+227 90 11 22 33", status: "approved", refCode: "KUNA-101" },
-        { name: "Amina Moussa", phone: "+227 96 44 55 66", status: "pending", refCode: "KUNA-204" }
-      ])),
-      announcement: localStorage.getItem('kuna_announcement') || "",
-      activeLessonId: null
-    };
+        <!-- Modal Body -->
+        <div class="p-4 overflow-y-auto space-y-4 flex-1">
+          <div id="lesson-panel-text" class="space-y-3 text-sm leading-relaxed text-slate-200"></div>
 
-    function t(key) {
-      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.ha[key] || key;
-    }
+          <div id="lesson-panel-video" class="hidden space-y-3">
+            <div class="aspect-video rounded-2xl bg-slateDark border border-gold/30 flex flex-col items-center justify-center p-4 text-center">
+              <span class="text-4xl mb-2">🎥</span>
+              <p class="text-sm font-bold text-goldLight" id="videoLessonLabel"></p>
+              <p class="text-xs text-slate-400 mt-1" data-i18n="videoPlaceholder">Malamai za su haɗa hanyar bidiyo (YouTube/Drive) a nan lokacin fara karatu.</p>
+            </div>
+          </div>
 
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
-    }
-
-    function copyText(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast(t('copiedToast'));
-      } catch (e) {
-        showToast(text);
-      }
-      document.body.removeChild(ta);
-    }
-
-    // ================= LANGUAGE SWITCHER =================
-    function setLanguage(lang) {
-      state.lang = lang;
-      localStorage.setItem('kuna_lang', lang);
-      document.documentElement.lang = lang;
-      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-
-      ['ha', 'ar', 'fr', 'en'].forEach(code => {
-        const btn = document.getElementById('lang-' + code);
-        if (code === lang) {
-          btn.className = "px-1.5 py-1 text-[10px] font-extrabold rounded gold-gradient text-slateDark transition";
-        } else {
-          btn.className = "px-1.5 py-1 text-[10px] font-bold rounded text-slate-300 hover:text-white transition";
-        }
-      });
-
-      document.getElementById('subtitleText').textContent = t('subtitle');
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        el.textContent = t(key);
-      });
-      renderProfile();
-      renderModules();
-      renderReferrals();
-      renderAdminStudents();
-    }
-
-    // ================= TAB NAVIGATION =================
-    function switchTab(tab) {
-      ['register', 'courses', 'referrals', 'ai', 'admin'].forEach(id => {
-        document.getElementById('tab-' + id).classList.toggle('hidden', id !== tab);
-        document.getElementById('nav-' + id).classList.toggle('tab-active', id === tab);
-      });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // ================= COUNTDOWN =================
-    function updateCountdown() {
-      const target = new Date('2027-01-01T00:00:00Z').getTime();
-      const now = Date.now();
-      const diff = target - now;
-      const chip = document.getElementById('countdownChip');
-      if (diff <= 0) {
-        chip.textContent = "🟢 Open!";
-        return;
-      }
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      chip.textContent = `⏳ ${days}d`;
-    }
-
-    // ================= REGISTRATION & PAYMENT =================
-    function handleRegistration(e) {
-      e.preventDefault();
-      const name = document.getElementById('regName').value.trim();
-      const phone = document.getElementById('regPhone').value.trim();
-      const pin = document.getElementById('regPin').value.trim();
-      const usedRef = document.getElementById('regRef').value.trim().toUpperCase();
-      const code = "KUNA-" + Math.floor(1000 + Math.random() * 9000);
-
-      state.student = {
-        name, phone, pin, usedRef,
-        refCode: code,
-        status: state.student ? state.student.status : 'pending',
-        proof: state.student ? state.student.proof : null
-      };
-      localStorage.setItem('kuna_student', JSON.stringify(state.student));
-
-      state.studentsDb.unshift({ name, phone, status: state.student.status, refCode: code });
-      localStorage.setItem('kuna_students_db', JSON.stringify(state.studentsDb));
-
-      renderProfile();
-      renderReferrals();
-      renderAdminStudents();
-      showToast(t('regSavedToast'));
-    }
-
-    function handleProofUpload(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(evt) {
-        const imgData = evt.target.result;
-        document.getElementById('proofPreviewImg').src = imgData;
-        document.getElementById('proofPreviewWrap').classList.remove('hidden');
-        if (!state.student) {
-          state.student = { name: "Dalibi", phone: "", refCode: "KUNA-2027", status: "pending", proof: imgData };
-        } else {
-          state.student.proof = imgData;
-          state.student.status = "pending";
-        }
-        localStorage.setItem('kuna_student', JSON.stringify(state.student));
-        renderProfile();
-        showToast(t('proofSavedToast'));
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function renderProfile() {
-      const card = document.getElementById('studentProfileCard');
-      if (!state.student) {
-        card.classList.add('hidden');
-        return;
-      }
-      card.classList.remove('hidden');
-      document.getElementById('profileName').textContent = state.student.name;
-      document.getElementById('profilePhone').textContent = state.student.phone;
-      document.getElementById('profileRefCode').textContent = state.student.refCode;
-      const badge = document.getElementById('profileStatusBadge');
-      if (state.student.status === 'approved') {
-        badge.textContent = t('approvedStatus');
-        badge.className = "px-2.5 py-1 rounded-full text-[11px] font-bold bg-emeraldKuna/20 text-emeraldKuna";
-      } else if (state.student.status === 'rejected') {
-        badge.textContent = t('rejectedStatus');
-        badge.className = "px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-500/20 text-red-300";
-      } else {
-        badge.textContent = t('pendingStatus');
-        badge.className = "px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300";
-      }
-      if (state.student.proof) {
-        document.getElementById('proofPreviewImg').src = state.student.proof;
-        document.getElementById('proofPreviewWrap').classList.remove('hidden');
-      }
-    }
-
-    // ================= 11 MODULES =================
-    function renderModules() {
-      const grid = document.getElementById('modulesGrid');
-      grid.innerHTML = '';
-      MODULES.forEach(m => {
-        const done = state.completed.includes(m.id);
-        const card = document.createElement('button');
-        card.type = 'button';
-        card.onclick = () => openLessonModal(m.id);
-        card.className = `text-left w-full glass-card rounded-2xl p-3.5 border transition active:scale-[0.98] ${done ? 'border-emeraldKuna/50' : 'border-gold/25 hover:border-gold/60'}`;
-        card.innerHTML = `
-          <div class="flex items-start justify-between gap-2">
-            <div class="flex items-center gap-2.5">
-              <div class="w-10 h-10 rounded-xl bg-slateDark border border-gold/30 flex items-center justify-center text-xl shrink-0">${m.icon}</div>
-              <div>
-                <div class="text-[10px] font-bold text-goldLight uppercase">#${m.id} • ${m.tag}</div>
-                <div class="text-sm font-extrabold text-white leading-tight">${m.title}</div>
+          <div id="lesson-panel-audio" class="hidden space-y-3">
+            <div class="rounded-2xl bg-slateDark border border-gold/30 p-4 space-y-3 text-center">
+              <span class="text-4xl inline-block">🎙️</span>
+              <p class="text-sm font-bold text-goldLight" id="audioLessonLabel"></p>
+              <p class="text-xs text-slate-400" data-i18n="audioPlaceholder">Za a ɗora bayanin murya (MP3) a nan domin sauƙin sauraro a waya.</p>
+              <div class="flex items-center justify-center gap-2 pt-2">
+                <button onclick="showToast(t('audioDemoToast'))" class="px-4 py-2 rounded-xl bg-gold/20 border border-gold/40 text-goldLight text-xs font-bold">▶ <span data-i18n="playAudioBtn">Saurari Samfuri</span></button>
               </div>
             </div>
-            ${done ? '<span class="px-2 py-0.5 rounded-full bg-emeraldKuna/20 text-emeraldKuna text-[10px] font-bold">✓</span>' : ''}
           </div>
-          <p class="text-xs text-slate-300 mt-2 line-clamp-2">${m.desc}</p>
-        `;
-        grid.appendChild(card);
-      });
-
-      const pct = Math.round((state.completed.length / MODULES.length) * 100);
-      document.getElementById('progressText').textContent = `${state.completed.length} / ${MODULES.length}`;
-      document.getElementById('progressBar').style.width = `${pct}%`;
-      document.getElementById('kpiModulesCount').textContent = `${state.completed.length}/${MODULES.length}`;
-    }
-
-    function openLessonModal(id) {
-      const m = MODULES.find(x => x.id === id);
-      if (!m) return;
-      state.activeLessonId = id;
-      document.getElementById('modalIcon').textContent = m.icon;
-      document.getElementById('modalTitle').textContent = `${m.id}. ${m.title}`;
-      document.getElementById('modalSubtitle').textContent = m.tag;
-      document.getElementById('videoLessonLabel').textContent = m.title + " — Video";
-      document.getElementById('audioLessonLabel').textContent = m.title + " — Audio";
-      document.getElementById('lesson-panel-text').innerHTML = m.lesson.split('\n').map(p => `<p>${p}</p>`).join('');
-      updateCompleteBtn();
-      switchLessonTab('text');
-      document.getElementById('lessonModal').classList.remove('hidden');
-    }
-
-    function closeLessonModal() {
-      document.getElementById('lessonModal').classList.add('hidden');
-    }
-
-    function switchLessonTab(tab) {
-      ['text', 'video', 'audio'].forEach(k => {
-        document.getElementById('lesson-panel-' + k).classList.toggle('hidden', k !== tab);
-        const btn = document.getElementById('ltab-' + k);
-        if (k === tab) {
-          btn.className = "flex-1 py-2.5 text-center border-b-2 border-gold text-goldLight";
-        } else {
-          btn.className = "flex-1 py-2.5 text-center border-b-2 border-transparent text-slate-400";
-        }
-      });
-    }
-
-    function updateCompleteBtn() {
-      const done = state.completed.includes(state.activeLessonId);
-      const btn = document.getElementById('markCompleteBtn');
-      btn.textContent = done ? t('markedCompleted') : t('markComplete');
-    }
-
-    function toggleLessonComplete() {
-      if (!state.activeLessonId) return;
-      const idx = state.completed.indexOf(state.activeLessonId);
-      if (idx === -1) state.completed.push(state.activeLessonId);
-      else state.completed.splice(idx, 1);
-      localStorage.setItem('kuna_completed', JSON.stringify(state.completed));
-      updateCompleteBtn();
-      renderModules();
-    }
-
-    // ================= REFERRALS =================
-    function renderReferrals() {
-      const code = state.student ? state.student.refCode : "KUNA-2027";
-      const link = `https://kuna-academy.ne/?ref=${code}`;
-      document.getElementById('refLinkInput').value = link;
-
-      const count = state.referrals.length;
-      const fcfa = count * 1000;
-      const usd = (count * 1.60).toFixed(2);
-      document.getElementById('refCountVal').textContent = count;
-      document.getElementById('refBonusFcfa').textContent = fcfa.toLocaleString();
-      document.getElementById('refBonusUsd').textContent = `$${usd}`;
-
-      const list = document.getElementById('refListContainer');
-      list.innerHTML = '';
-      state.referrals.forEach((r, i) => {
-        const div = document.createElement('div');
-        div.className = "flex items-center justify-between bg-slateDark/80 border border-slate-700/80 rounded-xl px-3 py-2.5 text-xs";
-        div.innerHTML = `
-          <div class="flex items-center gap-2.5">
-            <span class="w-6 h-6 rounded-full bg-gold/20 text-goldLight font-bold flex items-center justify-center text-[10px]">${i + 1}</span>
-            <div>
-              <div class="font-bold text-white">${r.name}</div>
-              <div class="text-[10px] text-slate-400">${r.date}</div>
-            </div>
-          </div>
-          <span class="font-bold text-emeraldKuna">+1,000 FCFA</span>
-        `;
-        list.appendChild(div);
-      });
-    }
-
-    function simulateReferral() {
-      const names = ["Yusuf Ali", "Fatima Lawan", "Oumarou Issa", "Zainab Abubakar", "Halidou Garba"];
-      const name = names[Math.floor(Math.random() * names.length)];
-      state.referrals.unshift({ name, date: new Date().toISOString().slice(0, 10), bonus: 1000 });
-      localStorage.setItem('kuna_referrals', JSON.stringify(state.referrals));
-      renderReferrals();
-      showToast("+1,000 FCFA!");
-    }
-
-    function shareWhatsApp() {
-      const code = state.student ? state.student.refCode : "KUNA-2027";
-      const msg = encodeURIComponent(`Barka da zuwa Kamporito USDT Niger Academy (KUNA)! Yi rajista ta hanyar lambar gayyacina: ${code} — Fara karatu: 01/01/2027.`);
-      window.open(`https://wa.me/?text=${msg}`, '_blank');
-    }
-
-    // ================= AI CHAT =================
-    function addAiMessage(text, fromUser) {
-      const box = document.getElementById('aiMessages');
-      const div = document.createElement('div');
-      div.className = `flex ${fromUser ? 'justify-end' : 'justify-start'}`;
-      div.innerHTML = `
-        <div class="max-w-[85%] rounded-2xl px-3.5 py-2.5 leading-relaxed ${fromUser ? 'gold-gradient text-slateDark font-semibold' : 'bg-slateDark border border-gold/25 text-slate-100'}">
-          ${text}
         </div>
-      `;
-      box.appendChild(div);
-      box.scrollTop = box.scrollHeight;
-    }
 
-    function getAiReply(q) {
-      const s = q.toLowerCase();
-      if (s.includes('kudi') || s.includes('kuɗi') || s.includes('fee') || s.includes('prix') || s.includes('رسوم') || s.includes('fcfa')) {
-        return "Kuɗin rajista na KUNA shine 10,000 FCFA (ko $16 USDT BEP-20). Ana biya ta MyNita/Amanata/Wave: 89138178 ko 84970557.";
-      }
-      if (s.includes('2027') || s.includes('yaushe') || s.includes('when') || s.includes('quand') || s.includes('متى')) {
-        return "Rajista za ta buɗe a ranar 01/01/2027. Karatun yana da zango 3 na wata 3 kowanne, tare da jarrabawa da hutu na wata 1.";
-      }
-      if (s.includes('gayyaci') || s.includes('refer') || s.includes('10%') || s.includes('parrain') || s.includes('دعوة')) {
-        return "Ladan gayyaci shine 10% — wato 1,000 FCFA ($1.60) ga kowane ɗalibi da ya yi rajista ta lambar gayyacinka!";
-      }
-      if (s.includes('tokenpocket') || s.includes('wallet')) {
-        return "TokenPocket walat ce mai zaman kanta. Ka rubuta kalmomi 12 na sirri (Seed Phrase) a takarda kuma kada ka taɓa ba kowa!";
-      }
-      if (s.includes('binance') || s.includes('p2p') || s.includes('bybit')) {
-        return "A Binance da Bybit P2P: koyaushe ka tabbatar kuɗin sun shigo asusunka na MyNita/Amanata/Wave ko banki kafin ka saki USDT!";
-      }
-      if (s.includes('xauusd') || s.includes('gold') || s.includes('forex') || s.includes('mt4') || s.includes('mt5')) {
-        return "XAUUSD (Zinare) yana motsi da sauri a MT4/MT5. Koyaushe ka yi amfani da Stop Loss da ƙaramin Lot Size, kuma ka fara da Demo Account.";
-      }
-      return "Na fahimci tambayarka game da KUNA! Za ka iya tambayata game da: Kuɗin rajista (10,000 FCFA), 01/01/2027, Gayyaci 10%, TokenPocket, Binance P2P, ko XAUUSD/MT5.";
-    }
+        <!-- Modal Footer -->
+        <div class="p-4 border-t border-slate-700/80 bg-slateDark/80 flex items-center justify-between gap-3">
+          <button id="markCompleteBtn" onclick="toggleLessonComplete()" class="flex-1 py-2.5 rounded-xl gold-gradient text-slateDark font-extrabold text-sm shadow-lg" data-i18n="markComplete">
+            Alama a Matsayin An Kammala ✓
+          </button>
+        </div>
+      </div>
+    </div>
 
-    function sendQuickPrompt(text) {
-      document.getElementById('aiInput').value = text;
-      handleAiSubmit(new Event('submit'));
-    }
-
-    function handleAiSubmit(e) {
-      e.preventDefault();
-      const input = document.getElementById('aiInput');
-      const q = input.value.trim();
-      if (!q) return;
-      addAiMessage(q, true);
-      input.value = '';
-      setTimeout(() => addAiMessage(getAiReply(q), false), 280);
-    }
-
-    // ================= ADMIN PANEL =================
-    function unlockAdmin() {
-      const pin = document.getElementById('adminPinInput').value.trim();
-      if (pin === '2027') {
-        document.getElementById('adminLockCard').classList.add('hidden');
-        document.getElementById('adminPanelContent').classList.remove('hidden');
-        renderAdminStudents();
-      } else {
-        showToast("PIN ba daidai ba ne! (2027)");
-      }
-    }
-
-    function lockAdmin() {
-      document.getElementById('adminLockCard').classList.remove('hidden');
-      document.getElementById('adminPanelContent').classList.add('hidden');
-      document.getElementById('adminPinInput').value = '';
-    }
-
-    function renderAdminStudents() {
-      const list = document.getElementById('adminStudentsList');
-      list.innerHTML = '';
-      let pending = 0;
-      state.studentsDb.forEach((st, idx) => {
-        if (st.status === 'pending') pending++;
-        const row = document.createElement('div');
-        row.className = "bg-slateDark/85 border border-slate-700 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs";
-        row.innerHTML = `
+    <!-- ==================== TAB 3: GAYYACI (REFERRALS) ==================== -->
+    <section id="tab-referrals" class="hidden animate-fade space-y-4">
+      <!-- Bonus Hero -->
+      <div class="glass-card rounded-2xl p-4 border border-gold/35 space-y-3">
+        <div class="flex items-start justify-between gap-2">
           <div>
-            <div class="font-bold text-white">${st.name} <span class="text-goldLight font-mono">(${st.refCode})</span></div>
-            <div class="text-slate-400">${st.phone}</div>
+            <p class="text-[11px] font-bold uppercase text-emeraldKuna" data-i18n="refBonusLabel">Ladan Gayyaci: 10%</p>
+            <h2 class="text-lg font-extrabold text-white" data-i18n="refTitle">Gayyaci Abokai, Sami 1,000 FCFA</h2>
+            <p class="text-xs text-slate-300 mt-1" data-i18n="refDesc">Ga kowane ɗalibi da ya yi rajista ta hanyar lambar gayyacinka, za ka sami 1,000 FCFA ($1.60).</p>
           </div>
-          <div class="flex items-center gap-1.5">
-            <button onclick="setStudentStatus(${idx}, 'approved')" class="px-2.5 py-1 rounded-lg ${st.status === 'approved' ? 'bg-emeraldKuna text-slateDark font-extrabold' : 'bg-emeraldKuna/20 text-emeraldKuna font-bold'}">✓</button>
-            <button onclick="setStudentStatus(${idx}, 'rejected')" class="px-2.5 py-1 rounded-lg ${st.status === 'rejected' ? 'bg-red-500 text-white font-extrabold' : 'bg-red-500/20 text-red-300 font-bold'}">✕</button>
+          <div class="text-3xl">🎁</div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 text-center pt-1">
+          <div class="bg-slateDark/90 rounded-xl p-2.5 border border-slate-700">
+            <div class="text-[10px] text-slate-400" data-i18n="totalInvited">Abokai</div>
+            <div id="refCountVal" class="text-lg font-extrabold text-white">0</div>
           </div>
-        `;
-        list.appendChild(row);
-      });
-      document.getElementById('kpiStudentCount').textContent = state.studentsDb.length;
-      document.getElementById('kpiPendingCount').textContent = pending;
-    }
-
-    function setStudentStatus(idx, status) {
-      state.studentsDb[idx].status = status;
-      localStorage.setItem('kuna_students_db', JSON.stringify(state.studentsDb));
-      if (state.student && state.student.refCode === state.studentsDb[idx].refCode) {
-        state.student.status = status;
-        localStorage.setItem('kuna_student', JSON.stringify(state.student));
-        renderProfile();
-      }
-      renderAdminStudents();
-    }
-
-    function saveAnnouncement() {
-      const text = document.getElementById('adminAnnounceInput').value.trim();
-      state.announcement = text;
-      localStorage.setItem('kuna_announcement', text);
-      renderAnnouncement();
-      showToast("An sanya sanarwa!");
-    }
-
-    function clearAnnouncement() {
-      state.announcement = "";
-      localStorage.removeItem('kuna_announcement');
-      document.getElementById('adminAnnounceInput').value = "";
-      renderAnnouncement();
-    }
-
-    function renderAnnouncement() {
-      const bar = document.getElementById('announcementBar');
-      if (state.announcement) {
-        document.getElementById('announcementText').textContent = state.announcement;
-        bar.classList.remove('hidden');
-      } else {
-        bar.classList.add('hidden');
-      }
-    }
-
-    // ================= INIT =================
-    window.addEventListener('DOMContentLoaded', () => {
-      setLanguage(state.lang);
-      updateCountdown();
-      renderAnnouncement();
-      addAiMessage("Barka da zuwa KUNA! Ni ne mai taimako na AI. Tambaye ni game da kuɗin rajista, 01/01/2027, gayyaci 10%, ko darussan 11.", false);
-    });
-  </script>
-</body>
+          <div class="bg-slateDark/90 rounded-xl p-2.5 border border-slate-700">
+            <div class="text-[10px] text-slate-400" data-i18n="totalBonusFcfa">La
