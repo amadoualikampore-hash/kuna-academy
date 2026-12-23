@@ -1,4 +1,4 @@
-const CACHE_NAME = "kuna-academy-v2";
+const CACHE_NAME = "kuna-academy-v3";
 const ASSETS = [
   "./",
   "./index.html",
