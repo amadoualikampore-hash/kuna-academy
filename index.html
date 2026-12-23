@@ -1,72 +1,435 @@
 <!DOCTYPE html>
-<html lang="ha">
+<html lang="ha" dir="ltr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KUNA Lite</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0F5132" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="KUNA Academy" />
+  <title>Kamporito USDT Niger Academy (KUNA)</title>
+
+  <!-- Inline Web App Manifest placeholder note:
+       For full standalone Android PWA install on your host, place a manifest.json & sw.js beside index.html.
+       This single file also registers a Blob manifest dynamically where supported. -->
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            kuna: {
+              green: '#0F5132',
+              dark: '#093420',
+              emerald: '#16794B',
+              gold: '#F77F00',
+              amber: '#FF9F1C',
+              surface: '#F4F7F5'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Cairo', 'sans-serif'],
+            arabic: ['Cairo', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
   <style>
-    body { font-family: sans-serif; margin: 0; background: #0f172a; color: #f8fafc; padding: 16px; }
-    .card { background: #1e293b; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
-    button, input, select { width: 100%; padding: 10px; margin-top: 8px; border-radius: 8px; border: none; }
-    button { background: #16a34a; color: #fff; font-weight: bold; }
-    .bar { height: 10px; background: #334155; border-radius: 999px; overflow: hidden; margin-top: 8px; }
-    .fill { height: 100%; background: #22c55e; width: 0%; }
-    label { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
+    * { -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Inter', 'Cairo', sans-serif;
+      background-color: #EEF3F0;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+    html[dir="rtl"] body {
+      font-family: 'Cairo', 'Inter', sans-serif;
+    }
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: #F7FAF8;
+      box-shadow: 0 0 40px rgba(15, 81, 50, 0.12);
+      position: relative;
+      padding-bottom: 84px;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .kuna-gradient {
+      background: linear-gradient(135deg, #093420 0%, #0F5132 55%, #16794B 100%);
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #F77F00 0%, #FF9F1C 100%);
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      max-width: 90%;
+      animation: fadeIn 0.2s ease-out;
+    }
   </style>
 </head>
 <body>
-  <h2>Kamporito USDT Niger Academy (KUNA)</h2>
+  <div id="toast-container"></div>
+  <div id="modal-container"></div>
 
-  <div class="card">
-    <div>Ci gaban karatu: <strong id="pct">0%</strong></div>
-    <div class="bar"><div class="fill" id="fill"></div></div>
-    <div id="modules"></div>
-  </div>
+  <div class="app-shell flex flex-col">
+    <!-- Persistent Top Header -->
+    <header class="kuna-gradient text-white sticky top-0 z-40 px-4 py-3 shadow-md">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0 cursor-pointer" onclick="app.goHome()">
+          <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center overflow-hidden shrink-0">
+            <img src="logo.jpg" alt="KUNA" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div style="display:none" class="w-full h-full flex items-center justify-center text-kuna-amber font-extrabold text-sm">
+              <i class="fa-solid fa-graduation-cap text-lg"></i>
+            </div>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm font-extrabold tracking-tight truncate leading-tight">KUNA Academy</h1>
+            <p class="text-[10px] text-emerald-100 truncate" data-i18n="brandSub">Kamporito USDT Niger Academy</p>
+          </div>
+        </div>
 
-  <div class="card">
-    <h3>Rajista (10,000 FCFA / $16 USDT)</h3>
-    <input id="name" placeholder="Cikakken suna" />
-    <select id="pay">
-      <option value="MyNita">MyNita</option>
-      <option value="Amana">Amana</option>
-      <option value="Wave">Wave</option>
-      <option value="USDT BEP-20">USDT BEP-20</option>
-    </select>
-    <button onclick="sendWA()">Tura Rajista zuwa WhatsApp</button>
+        <!-- 4-Language Switcher -->
+        <div class="flex items-center gap-1 bg-black/25 p-1 rounded-xl shrink-0" role="group" aria-label="Language switcher">
+          <button onclick="app.setLang('ha')" id="lang-btn-ha" class="px-2 py-1 text-[10px] font-bold rounded-lg transition">HA</button>
+          <button onclick="app.setLang('fr')" id="lang-btn-fr" class="px-2 py-1 text-[10px] font-bold rounded-lg transition">FR</button>
+          <button onclick="app.setLang('ar')" id="lang-btn-ar" class="px-2 py-1 text-[10px] font-bold rounded-lg transition">AR</button>
+          <button onclick="app.setLang('en')" id="lang-btn-en" class="px-2 py-1 text-[10px] font-bold rounded-lg transition">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dynamic View Container -->
+    <main id="main-content" class="flex-1 px-4 py-4 fade-in"></main>
+
+    <!-- Fixed Bottom Navigation Bar (Visible when logged in) -->
+    <nav id="bottom-nav" class="hidden fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-white border-t border-slate-200 z-40 px-2 py-2 shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+      <div class="flex items-center justify-around gap-1" id="nav-items"></div>
+    </nav>
   </div>
 
   <script>
-    const list = ["TokenPocket", "Binance", "Bybit", "XAUUSD", "MT4 / MT5"];
-    const key = "kuna_lite_v1";
-    let done = JSON.parse(localStorage.getItem(key) || "[]");
+    /*************************************************************************
+     * 1. DYNAMIC PWA MANIFEST (Blob) & INSTALL PROMPT HANDLING
+     *************************************************************************/
+    let deferredInstallPrompt = null;
+    (function setupInlineManifest() {
+      try {
+        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#0F5132"/><circle cx="96" cy="96" r="56" fill="#F77F00"/><text x="96" y="110" font-family="Arial,sans-serif" font-size="44" font-weight="bold" fill="#FFFFFF" text-anchor="middle">KUNA</text></svg>`;
+        const iconUrl = 'data:image/svg+xml;base64,' + btoa(iconSvg);
+        const manifest = {
+          name: 'Kamporito USDT Niger Academy (KUNA)',
+          short_name: 'KUNA Academy',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#0F5132',
+          theme_color: '#0F5132',
+          icons: [{ src: iconUrl, sizes: '192x192', type: 'image/svg+xml' }]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+      } catch (e) { console.warn('Manifest setup skipped:', e); }
+    })();
 
-    function render() {
-      const box = document.getElementById("modules");
-      box.innerHTML = "";
-      list.forEach((m, i) => {
-        const checked = done.includes(i) ? "checked" : "";
-        box.innerHTML += `<label><input type="checkbox" ${checked} onchange="toggle(${i})"> ${m}</label>`;
-      });
-      const p = Math.round((done.length / list.length) * 100);
-      document.getElementById("pct").textContent = p + "%";
-      document.getElementById("fill").style.width = p + "%";
-    }
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById('pwa-install-btn');
+      if (btn) btn.classList.remove('hidden');
+    });
 
-    function toggle(i) {
-      done = done.includes(i) ? done.filter(x => x !== i) : [...done, i];
-      localStorage.setItem(key, JSON.stringify(done));
-      render();
-    }
-
-    function sendWA() {
-      const n = document.getElementById("name").value.trim();
-      const pay = document.getElementById("pay").value;
-      if (!n) return alert("Rubuta sunanka");
-      const msg = encodeURIComponent(`Assalamu alaikum, rajistar KUNA: ${n} | Biya: ${pay}`);
-      window.open(`https://wa.me/22789138178?text=${msg}`, "_blank");
-    }
-    render();
-  </script>
-</body>
-</html>
-
+    /*************************************************************************
+     * 2. COMPLETE 4-LANGUAGE DICTIONARY (HA, FR, AR, EN)
+     *************************************************************************/
+    const I18N = {
+      ha: {
+        brandSub: 'Kamporito USDT Niger Academy',
+        regOpens: 'Bude Rajista: 01/01/2027',
+        splashTitle: 'Barka da Zuwa Makarantar KUNA',
+        splashDesc: 'Makarantar horon Crypto, Trading, Termux, BCA da kasuwancin zamani a Nijar. Koyi a harsuna 4.',
+        btnLogin: 'Shiga (Login)',
+        btnRegister: 'Yi Rajista (Register)',
+        btnInstall: 'Sauke App Kai Tsaye (Install)',
+        installTip: 'Idan madannin bai bayyana ba, danna menu na browser (⋮) sannan "Install App" ko "Ajouter à l’écran d’accueil".',
+        demoHintTitle: 'Gwaji Nan Take (Demo)',
+        demoAdmin: 'Admin Demo',
+        demoStudent: 'Dalibi Demo',
+        authBack: 'Komawa',
+        loginTitle: 'Shiga Asusun Ka',
+        loginSub: 'Shigar da lambar waya da lambar sirri (Access Code).',
+        phoneLabel: 'Lambar Waya',
+        codeLabel: 'Lambar Sirri (Access Code)',
+        loginBtn: 'Shiga Yanzu',
+        forgotCode: 'Ka mance lambar sirri?',
+        forgotCodeMsg: 'Tuntubi Admin a WhatsApp (89138178 ko 84970557) domin a dawo maka da code.',
+        regTitle: 'Rajistar Sabon Dalibi',
+        regSub: 'Bayan biyan 10,000 FCFA ko $16 USDT BEP-20, Admin zai amince da asusun ka.',
+        fullName: 'Cikakken Suna',
+        createCode: 'Kirkiri Lambar Sirri (misali: 2027)',
+        refCodeOpt: 'Lambar Gayyata (Ba dole ba)',
+        payMethod: 'Hanyar Biya',
+        payLocal: 'MyNita / Amanata / Wave — 10,000 FCFA',
+        payUsdt: 'USDT BEP-20 — $16',
+        payNumbers: 'Lambobin Biya & Tuntuba:',
+        usdtAddr: 'Adireshin Wallet USDT (BEP-20):',
+        copyBtn: 'Kwafi',
+        copied: 'An kwafi!',
+        proofLabel: 'Loda Shaidar Biya (Capture d\'écran)',
+        proofOptional: 'An zabi hoto:',
+        submitReg: 'Aika Rajista & Tabbatar da Biya',
+        sendWaReg: 'Aika Ta WhatsApp (89138178)',
+        pendingTitle: 'Rajista Tana Jira Amincewa',
+        pendingDesc: 'Mun karbi bayanan ka. Ba zaka iya bude darussa 11 ba har sai Admin ya amince da biyan ka (10,000 FCFA ko $16 USDT).',
+        enterUnlockCode: 'Idan Admin ya baka code na musamman, shigar da shi nan:',
+        btnLogout: 'Fita',
+        navHome: 'Gida',
+        navModules: 'Karatu (11)',
+        navRef: 'Gayyata',
+        navAI: 'AI & Sako',
+        navAdmin: 'Admin',
+        welcome: 'Barka da dawowa',
+        statusApproved: 'An Amince',
+        statusPending: 'Ana Jira',
+        statusAdmin: 'Admin / Malami',
+        asusuTitle: 'Asusun Dalibi (Wallet & Points)',
+        totalPoints: 'Jimillar Maki',
+        refEarnings: 'Ribar Gayyata (10%)',
+        capitalDep: 'Kudin da Aka Saka',
+        progressLabel: 'Ci gaban Karatu (Darussa 11)',
+        announcementTitle: 'Sanarwar Makaranta',
+        calendarTitle: 'Tsarin Zango 3 na Shekara',
+        term1: 'Zango 1 (Wata 3)',
+        term2: 'Zango 2 (Wata 3)',
+        term3: 'Zango 3 (Wata 3)',
+        termBreak: 'Hutu: Wata 1 + Jarrabawa',
+        leaderboardTitle: 'Manyan Dalibai 10 (Leaderboard)',
+        modulesTitle: 'Fasalolin Karatu 11',
+        modulesSub: 'Danna kowane fasali don kallon bidiyo, murya (vocal), da bayanin darasi.',
+        lessonBack: 'Komawa Darussa',
+        lessonCompleted: 'An Kammala Wannan Darasi',
+        markComplete: 'Alama cewa an kammala',
+        askTeacherBtn: 'Tambayi Malami game da wannan darasi',
+        mediaVideo: 'Bidiyon Darasi',
+        mediaAudio: 'Sautin Malami (Vocal)',
+        mediaNotes: 'Bayanin Karatu',
+        noMedia: 'Admin bai dora sabon bidiyo ko murya a nan ba tukuna.',
+        refTitle: 'Tsarin Gayyata & Tukuici (10%)',
+        refDesc: 'Duk mutum daya da ka gayyata kuma Admin ya amince da rajistarsa, zaka samu maki +1 da tukuicin 1,000 FCFA ($1.60).',
+        yourRefCode: 'Lambar Gayyatarka',
+        shareWa: 'Raba a WhatsApp',
+        refCount: 'Wadanda Ka Gayyata',
+        aiTitle: 'AI Tutor & Sako ga Admin',
+        aiTab: 'AI Tutor (Tambaya)',
+        msgTab: 'Sako ga Malami',
+        aiWelcome: 'Sannu! Ni ne AI Tutor na KUNA. Tambaye ni game da TokenPocket, Binance, Bybit, Quotex, Pocket Option, Neolife, Termux, TradingView, BCA, XAUUSD, MT4/MT5, ko rajista da biya!',
+        aiPlaceholder: 'Rubuta tambayarka nan...',
+        sendBtn: 'Aika',
+        msgPlaceholder: 'Rubuta sako ko tambaya ga Admin...',
+        msgEmpty: 'Babu sako tukuna.',
+        adminTitle: 'Sashen Admin & Malamai',
+        statStudents: 'Jimillar Dalibai',
+        statApproved: 'Wadanda Aka Amince',
+        statPending: 'Suna Jira',
+        statAdmins: 'Malamai/Admin',
+        adminTabRoster: 'Dalibai',
+        adminTabLessons: 'Darussa',
+        adminTabInbox: 'Sakonni',
+        adminTabAnn: 'Sanarwa',
+        exportCsv: 'Fitar da CSV',
+        approve: 'Amince',
+        pending: 'Dakatar',
+        makeAdmin: 'Bada Admin',
+        removeAdmin: 'Cire Admin',
+        addPoint: '+1 Maki',
+        saveScore: 'Adana Maki',
+        resetCode: 'Sauya Code',
+        postLessonBtn: 'Dora Sabon Darasi',
+        postAnnBtn: 'Buga Sanarwa',
+        replyPlaceholder: 'Amsa dalibi...',
+        replyBtn: 'Amsa',
+        savedSuccess: 'An adana nasara!',
+        errFill: 'Don Allah cike dukkan gurabe masu muhimmanci.',
+        errLogin: 'Lambar waya ko lambar sirri ba daidai ba ne.'
+      },
+      fr: {
+        brandSub: 'Kamporito USDT Niger Academy',
+        regOpens: 'Ouverture Inscriptions : 01/01/2027',
+        splashTitle: 'Bienvenue à KUNA Academy',
+        splashDesc: 'Académie de formation Crypto, Trading, Termux, BCA et business digital au Niger. Apprenez en 4 langues.',
+        btnLogin: 'Connexion (Login)',
+        btnRegister: 'S\'inscrire (Register)',
+        btnInstall: 'Installer l\'App Directement',
+        installTip: 'Si le bouton n\'apparaît pas, ouvrez le menu du navigateur (⋮) puis "Installer l’application".',
+        demoHintTitle: 'Test Rapide (Démo)',
+        demoAdmin: 'Admin Démo',
+        demoStudent: 'Étudiant Démo',
+        authBack: 'Retour',
+        loginTitle: 'Connexion à votre Compte',
+        loginSub: 'Entrez votre numéro de téléphone et votre code d\'accès.',
+        phoneLabel: 'Numéro de Téléphone',
+        codeLabel: 'Code d\'Accès Personnel',
+        loginBtn: 'Se Connecter',
+        forgotCode: 'Code oublié ?',
+        forgotCodeMsg: 'Contactez l\'Admin sur WhatsApp (89138178 ou 84970557) pour récupérer votre code.',
+        regTitle: 'Inscription Nouvel Étudiant',
+        regSub: 'Après paiement de 10 000 FCFA ou 16$ USDT BEP-20, l\'Admin validera votre accès.',
+        fullName: 'Nom Complet',
+        createCode: 'Créer un Code Personnel (ex: 2027)',
+        refCodeOpt: 'Code de Parrainage (Optionnel)',
+        payMethod: 'Mode de Paiement',
+        payLocal: 'MyNita / Amanata / Wave — 10 000 FCFA',
+        payUsdt: 'USDT BEP-20 — 16 $',
+        payNumbers: 'Numéros de Paiement & Contact :',
+        usdtAddr: 'Adresse Wallet USDT (BEP-20) :',
+        copyBtn: 'Copier',
+        copied: 'Copié !',
+        proofLabel: 'Importer la Preuve de Paiement (Capture)',
+        proofOptional: 'Image sélectionnée :',
+        submitReg: 'Soumettre l\'Inscription',
+        sendWaReg: 'Envoyer sur WhatsApp (89138178)',
+        pendingTitle: 'Inscription en Attente de Validation',
+        pendingDesc: 'Votre dossier est reçu. Les 11 modules seront débloqués après validation du paiement (10 000 FCFA ou 16$ USDT).',
+        enterUnlockCode: 'Code de déblocage fourni par l\'Admin :',
+        btnLogout: 'Déconnexion',
+        navHome: 'Accueil',
+        navModules: 'Cours (11)',
+        navRef: 'Parrainage',
+        navAI: 'IA & Chat',
+        navAdmin: 'Admin',
+        welcome: 'Bon retour',
+        statusApproved: 'Approuvé',
+        statusPending: 'En attente',
+        statusAdmin: 'Admin / Prof',
+        asusuTitle: 'Portefeuille Étudiant (Points & Gains)',
+        totalPoints: 'Points Totaux',
+        refEarnings: 'Gains Parrainage (10%)',
+        capitalDep: 'Capital Déposé',
+        progressLabel: 'Progression (11 Modules)',
+        announcementTitle: 'Annonce de l\'Académie',
+        calendarTitle: 'Calendrier des 3 Trimestres',
+        term1: 'Trimestre 1 (3 Mois)',
+        term2: 'Trimestre 2 (3 Mois)',
+        term3: 'Trimestre 3 (3 Mois)',
+        termBreak: 'Pause : 1 Mois + Examen',
+        leaderboardTitle: 'Top 10 des Étudiants',
+        modulesTitle: 'Les 11 Modules de Formation',
+        modulesSub: 'Ouvrez chaque module pour voir les vidéos, vocaux et notes de cours.',
+        lessonBack: 'Retour aux Modules',
+        lessonCompleted: 'Module Terminé',
+        markComplete: 'Marquer comme terminé',
+        askTeacherBtn: 'Poser une question sur ce cours',
+        mediaVideo: 'Vidéo du Cours',
+        mediaAudio: 'Note Vocale (Audio)',
+        mediaNotes: 'Notes de Cours',
+        noMedia: 'Aucune vidéo ou note vocale ajoutée pour ce module.',
+        refTitle: 'Programme de Parrainage (10%)',
+        refDesc: 'Pour chaque filleul validé par l\'Admin, vous gagnez +1 point et 1 000 FCFA (1,60$).',
+        yourRefCode: 'Votre Code de Parrainage',
+        shareWa: 'Partager sur WhatsApp',
+        refCount: 'Filleuls Validés',
+        aiTitle: 'Tuteur IA & Messagerie Admin',
+        aiTab: 'Tuteur IA',
+        msgTab: 'Message Admin',
+        aiWelcome: 'Bonjour ! Je suis le tuteur IA de KUNA. Posez vos questions sur TokenPocket, Binance, Bybit, Quotex, Pocket Option, Neolife, Termux, TradingView, BCA, XAUUSD, MT4/MT5 ou les paiements !',
+        aiPlaceholder: 'Posez votre question...',
+        sendBtn: 'Envoyer',
+        msgPlaceholder: 'Écrire un message à l\'Admin...',
+        msgEmpty: 'Aucun message pour le moment.',
+        adminTitle: 'Panneau Admin & Enseignants',
+        statStudents: 'Total Étudiants',
+        statApproved: 'Approuvés',
+        statPending: 'En attente',
+        statAdmins: 'Admins',
+        adminTabRoster: 'Étudiants',
+        adminTabLessons: 'Cours',
+        adminTabInbox: 'Messages',
+        adminTabAnn: 'Annonces',
+        exportCsv: 'Exporter CSV',
+        approve: 'Valider',
+        pending: 'Bloquer',
+        makeAdmin: 'Rendre Admin',
+        removeAdmin: 'Retirer Admin',
+        addPoint: '+1 Point',
+        saveScore: 'Sauver Note',
+        resetCode: 'Changer Code',
+        postLessonBtn: 'Publier la Leçon',
+        postAnnBtn: 'Publier l\'Annonce',
+        replyPlaceholder: 'Répondre...',
+        replyBtn: 'Répondre',
+        savedSuccess: 'Enregistré avec succès !',
+        errFill: 'Veuillez remplir tous les champs obligatoires.',
+        errLogin: 'Numéro ou code d\'accès incorrect.'
+      },
+      ar: {
+        brandSub: 'أكاديمية كامبوريتو USDT النيجر',
+        regOpens: 'فتح التسجيل: 01/01/2027',
+        splashTitle: 'مرحباً بكم في أكاديمية KUNA',
+        splashDesc: 'أكاديمية لتعليم العملات الرقمية، التداول، Termux، BCA والأعمال الرقمية في النيجر بـ 4 لغات.',
+        btnLogin: 'تسجيل الدخول',
+        btnRegister: 'تسجيل جديد',
+        btnInstall: 'تثبيت التطبيق مباشرة',
+        installTip: 'إذا لم يظهر الزر، افتح قائمة المتصفح (⋮) ثم اختر "تثبيت التطبيق".',
+        demoHintTitle: 'تجربة سريعة (Demo)',
+        demoAdmin: 'دخول المشرف',
+        demoStudent: 'دخول الطالب',
+        authBack: 'رجوع',
+        loginTitle: 'الدخول إلى حسابك',
+        loginSub: 'أدخل رقم الهاتف ورمز الدخول الشخصي.',
+        phoneLabel: 'رقم الهاتف',
+        codeLabel: 'رمز الدخول (Access Code)',
+        loginBtn: 'دخول الآن',
+        forgotCode: 'نسيت رمز الدخول؟',
+        forgotCodeMsg: 'تواصل مع الإدارة عبر واتساب (89138178 أو 84970557) لاستعادة رمزك.',
+        regTitle: 'تسجيل طالب جديد',
+        regSub: 'بعد دفع 10,000 فرنك أو 16$ USDT BEP-20، ستقوم الإدارة بتفعيل حسابك.',
+        fullName: 'الاسم الكامل',
+        createCode: 'إنشاء رمز سري (مثال: 2027)',
+        refCodeOpt: 'رمز الدعوة (اختياري)',
+        payMethod: 'طريقة الدفع',
+        payLocal: 'MyNita / Amanata / Wave — 10,000 FCFA',
+        payUsdt: 'USDT BEP-20 — $16',
+        payNumbers: 'أرقام الدفع والتواصل:',
+        usdtAddr: 'عنوان محفظة USDT (BEP-20):',
+        copyBtn: 'نسخ',
+        copied: 'تم النسخ!',
+        proofLabel: 'رفع إثبات الدفع (لقطة شاشة)',
+        proofOptional: 'تم اختيار الصورة:',
+        submitReg: 'إرسال التسجيل وتأكيد الدفع',
+        sendWaReg: 'إرسال عبر واتساب (89138178)',
+        pendingTitle: 'طلب التسجيل قيد المراجعة',
+        pendingDesc: 'تم استلام طلبك. سيتم فتح الدروس الـ 11 بعد موافقة الإدارة على الدفع (10,000 فرنك أو 16$ USDT).',
+        enterUnlockCode: 'أدخل رمز التفعيل من الإدارة:',
+        btnLogout: 'خروج',
+        navHome: 'الرئيسية',
+        navModules: 'الدروس (11)',
+        navRef: 'الدعوات',
+        navAI: 'الذكاء والرسائل',
+        navAdmin: 'الإدارة',
+        welcome: 'مرحباً بعودتك',
+        statusApproved: 'مفعل',
+        statusPending: 'قيد الانتظار',
+        statusAdmin: 'مشرف / معلم',
+        asusuTitle: 'محفظة الطالب والنقاط',
+        totalPoints: 'مجموع النقاط',
+        refEarning
