@@ -1,485 +1,72 @@
 <!DOCTYPE html>
-<html lang="ha" dir="ltr">
+<html lang="ha">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KUNA — Kamporito USDT Niger Academy</title>
+  <title>KUNA Lite</title>
   <style>
-    :root {
-      --bg: #070d18;
-      --card: #101a2e;
-      --card-2: #162440;
-      --accent: #f59e0b;
-      --accent-2: #10b981;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: rgba(255,255,255,0.1);
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: linear-gradient(180deg, #060b14, var(--bg));
-      color: var(--text);
-      padding-bottom: 84px;
-    }
-    header {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(7, 13, 24, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .logo {
-      width: 42px; height: 42px; border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent), #ea580c);
-      display: grid; place-items: center; font-weight: 800; color: #09101d;
-    }
-    .brand h1 { margin: 0; font-size: 16px; }
-    .brand small { color: var(--muted); font-size: 11px; display: block; }
-    select, button, input, textarea {
-      font-family: inherit;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--text);
-      padding: 10px 12px;
-      font-size: 14px;
-    }
-    button { cursor: pointer; font-weight: 600; }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), #d97706);
-      color: #09101d; border: none;
-    }
-    .btn-success {
-      background: var(--accent-2); color: #052e16; border: none;
-    }
-    .btn-danger {
-      background: #7f1d1d; color: #fecaca; border: 1px solid rgba(254,202,202,0.25);
-    }
-    main { max-width: 900px; margin: 0 auto; padding: 16px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    .pill {
-      display: inline-block; padding: 4px 10px; border-radius: 999px;
-      background: rgba(245,158,11,0.16); color: #fcd34d; font-size: 12px; font-weight: 600;
-    }
-    .module {
-      background: var(--card-2); border: 1px solid var(--border);
-      border-radius: 12px; padding: 12px;
-      transition: border-color 0.2s, background 0.2s;
-    }
-    .module.completed {
-      border-color: var(--accent-2);
-      background: rgba(16, 185, 129, 0.12);
-    }
-    .module h4 { margin: 0 0 6px; font-size: 14px; }
-    .module p { margin: 0 0 10px; color: var(--muted); font-size: 12px; }
-    .check-row {
-      display: flex; align-items: center; gap: 8px;
-      margin-bottom: 10px; font-size: 13px; cursor: pointer;
-    }
-    .check-row input[type="checkbox"] {
-      width: 18px; height: 18px; accent-color: var(--accent-2); cursor: pointer;
-    }
-    .progress-wrap {
-      background: #081120;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      height: 16px;
-      overflow: hidden;
-      margin: 10px 0 8px;
-    }
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      transition: width 0.3s ease;
-    }
-    .progress-meta {
-      display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 8px; font-size: 13px; color: var(--muted);
-    }
-    .chat-box {
-      max-height: 340px; overflow-y: auto;
-      display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px;
-    }
-    .msg { padding: 10px 12px; border-radius: 12px; max-width: 85%; font-size: 14px; line-height: 1.45; }
-    .msg.user { align-self: flex-end; background: #1d4ed8; }
-    .msg.ai { align-self: flex-start; background: var(--card-2); border: 1px solid var(--border); }
-    .hidden { display: none; }
-    .copy-box {
-      background: #081120; border: 1px dashed rgba(245,158,11,0.5);
-      padding: 10px; border-radius: 10px; font-family: monospace; font-size: 12px; word-break: break-all;
-    }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 8px; border-bottom: 1px solid var(--border); text-align: left; }
-    nav.bottom {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
-      background: rgba(7, 13, 24, 0.96); border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px;
-    }
-    nav.bottom button {
-      background: transparent; border: none; color: var(--muted);
-      font-size: 11px; padding: 8px 4px; border-radius: 10px;
-    }
-    nav.bottom button.active { background: var(--card-2); color: var(--accent); }
-    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    body { font-family: sans-serif; margin: 0; background: #0f172a; color: #f8fafc; padding: 16px; }
+    .card { background: #1e293b; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+    button, input, select { width: 100%; padding: 10px; margin-top: 8px; border-radius: 8px; border: none; }
+    button { background: #16a34a; color: #fff; font-weight: bold; }
+    .bar { height: 10px; background: #334155; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .fill { height: 100%; background: #22c55e; width: 0%; }
+    label { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <div class="logo">KUNA</div>
-      <div>
-        <h1 id="t-title">Kamporito USDT Niger Academy</h1>
-        <small id="t-sub">Rijista • Karatu • AI • Zinder, Niger</small>
-      </div>
-    </div>
-    <select id="langSelect" aria-label="Language">
-      <option value="ha">Hausa</option>
-      <option value="fr">Français</option>
-      <option value="ar">العربية</option>
-      <option value="en">English</option>
+  <h2>Kamporito USDT Niger Academy (KUNA)</h2>
+
+  <div class="card">
+    <div>Ci gaban karatu: <strong id="pct">0%</strong></div>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <div id="modules"></div>
+  </div>
+
+  <div class="card">
+    <h3>Rajista (10,000 FCFA / $16 USDT)</h3>
+    <input id="name" placeholder="Cikakken suna" />
+    <select id="pay">
+      <option value="MyNita">MyNita</option>
+      <option value="Amana">Amana</option>
+      <option value="Wave">Wave</option>
+      <option value="USDT BEP-20">USDT BEP-20</option>
     </select>
-  </header>
-
-  <main>
-    <section id="tab-home" class="tab">
-      <div class="card">
-        <span class="pill">01/01/2027 — Registration</span>
-        <h2 id="t-hero" style="margin:10px 0 6px;">Koyi USDT, P2P, Forex/XAUUSD & Fasahar Zamani</h2>
-        <p id="t-desc" style="color:var(--muted); margin:0 0 12px;">
-          Zangon karatu 3 na watanni 3-3 (tare da jarabawa, hutun wata 1, da kyautar ɗalibai 10 na farko).
-        </p>
-        <div class="grid">
-          <div class="module">
-            <h4>Kudin Rijista</h4>
-            <p>10,000 FCFA (MyNita / Amanata / Wave) ko $16 USDT (BEP-20)</p>
-          </div>
-          <div class="module">
-            <h4>Ladar Gayyata</h4>
-            <p>10% na kuɗin gayyata + 1 maki ga kowane ɗalibi da ka kawo</p>
-          </div>
-          <div class="module">
-            <h4>Lambobin Gudanarwa</h4>
-            <p>WhatsApp/Call: 89138178 • 84970557</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>Ci gaban Karatunka (Student Progress)</h3>
-        <div class="progress-wrap">
-          <div id="homeProgressBar" class="progress-bar"></div>
-        </div>
-        <div class="progress-meta">
-          <span id="homeProgressText">0 / 11 darussa an kammala (0%)</span>
-          <button onclick="openTab('lessons', document.querySelectorAll('nav.bottom button')[2])">Ci gaba da Karatu</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>Tsarin Zangon Karatu (3 Terms)</h3>
-        <div class="grid">
-          <div class="module"><h4>Zango na 1 (Watanni 3)</h4><p>Tushen Wallet, P2P, Tsaro & KYC + Jarabawa</p></div>
-          <div class="module"><h4>Zango na 2 (Watanni 3)</h4><p>TradingView, XAUUSD, MT4/MT5 & Risk + Jarabawa</p></div>
-          <div class="module"><h4>Zango na 3 (Watanni 3)</h4><p>Termux, Bots, Aiki da Al'umma + Hutu (Wata 1)</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="tab-register" class="tab hidden">
-      <div class="card">
-        <h2>Rijistar Ɗalibi (Student Registration)</h2>
-        <div class="grid">
-          <input id="regName" placeholder="Cikakken suna / Full name" />
-          <input id="regPhone" placeholder="Lambar waya / WhatsApp (e.g. 89138178)" />
-          <input id="regCode" placeholder="Access Code (misali: KUNA2027)" />
-          <input id="regRef" placeholder="Referral Code (na wanda ya gayyace ka)" />
-          <select id="regMethod">
-            <option value="MyNita / Amanata / Wave (10,000 FCFA)">MyNita / Amanata / Wave — 10,000 FCFA</option>
-            <option value="USDT BEP-20 ($16)">USDT BEP-20 — $16</option>
-          </select>
-          <input id="regProof" placeholder="Lambar mu'amala / Hash ko bayanin screenshot" />
-        </div>
-        <div style="margin-top:12px;">
-          <small style="color:var(--muted);">Adireshin USDT BEP-20:</small>
-          <div class="copy-box" id="usdtAddr">0x7F26334f588cBE22C4212C0F27F23dC8078b88cb</div>
-        </div>
-        <div class="row" style="margin-top:12px;">
-          <button class="btn-primary" onclick="submitRegistration()">Ajiye & Tura WhatsApp</button>
-          <button onclick="copyAddr()">Kwafi Adireshin USDT</button>
-        </div>
-        <p id="regStatus" style="color:var(--accent-2); margin-top:10px;"></p>
-      </div>
-
-      <div class="card">
-        <h3>Hanyar Gayyata (Referral Link)</h3>
-        <div class="copy-box" id="myRefLink"></div>
-        <p style="color:var(--muted); font-size:13px;">
-          Maki na yanzu: <strong id="myPoints">0</strong> • Kimanin lada (10%): <strong id="myBonus">0 FCFA</strong>
-        </p>
-      </div>
-    </section>
-
-    <section id="tab-lessons" class="tab hidden">
-      <div class="card">
-        <h2>Darussa 11 (11 Modules)</h2>
-        <div class="progress-wrap">
-          <div id="lessonsProgressBar" class="progress-bar"></div>
-        </div>
-        <div class="progress-meta" style="margin-bottom:14px;">
-          <span id="lessonsProgressText">0 / 11 darussa an kammala (0%)</span>
-          <button class="btn-danger" onclick="resetProgress()">Sake farawa (Reset)</button>
-        </div>
-        <div id="modulesGrid" class="grid"></div>
-      </div>
-    </section>
-
-    <section id="tab-ai" class="tab hidden">
-      <div class="card">
-        <h2>KUNA AI Tutor</h2>
-        <div class="chat-box" id="chatBox">
-          <div class="msg ai">Sannu! Ni ne mataimakin AI na KUNA. Yi tambaya kan rijista, biyan 10,000 FCFA / $16 USDT, P2P, BEP-20, ko darussa 11.</div>
-        </div>
-        <div class="row">
-          <input id="aiInput" style="flex:1;" placeholder="Rubuta tambayarka..." onkeydown="if(event.key==='Enter')askAI()" />
-          <button class="btn-primary" onclick="askAI()">Aika</button>
-        </div>
-      </div>
-    </section>
-
-    <section id="tab-admin" class="tab hidden">
-      <div class="card">
-        <h2>Admin Panel (Gudanarwa)</h2>
-        <div class="row" style="margin-bottom:10px;">
-          <input id="adminPin" type="password" placeholder="Admin PIN (default: 2027)" />
-          <button onclick="unlockAdmin()">Buɗe Jerin Ɗalibai</button>
-          <button class="btn-success" onclick="exportCSV()">Fitar da CSV</button>
-        </div>
-        <div id="adminArea" class="hidden" style="overflow-x:auto;">
-          <table>
-            <thead>
-              <tr><th>Suna</th><th>Waya</th><th>Hanya</th><th>Ref</th><th>Maki</th><th>Matsayi</th></tr>
-            </thead>
-            <tbody id="studentsBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <nav class="bottom">
-    <button class="active" onclick="openTab('home', this)">Gida</button>
-    <button onclick="openTab('register', this)">Rijista</button>
-    <button onclick="openTab('lessons', this)">Darussa</button>
-    <button onclick="openTab('ai', this)">AI</button>
-    <button onclick="openTab('admin', this)">Admin</button>
-  </nav>
+    <button onclick="sendWA()">Tura Rajista zuwa WhatsApp</button>
+  </div>
 
   <script>
-    const MODULES = [
-      ["TokenPocket", "Wallet na BEP-20, ERC-20 & TRC-20"],
-      ["Binance", "Kasuwanci, P2P & tsaro"],
-      ["Bybit", "P2P, KYC & odar kasuwa"],
-      ["Quotex", "Fahimtar chart & tsarin haɗari"],
-      ["Pocket Option", "Gudanar da jarin ɗan gajeren lokaci"],
-      ["Neolife", "Kasuwancin samfur & sadarwa"],
-      ["Termux", "Kayan aikin layin umarni a Android"],
-      ["TradingView", "Support, resistance & candles"],
-      ["BCA Biz Connect Academy", "Haɗin gwiwar kasuwanci"],
-      ["XAUUSD", "Zinare da Dala — lokutan kasuwa"],
-      ["MT4 / MT5", "Kafa asusu, lot size & stop loss"]
-    ];
+    const list = ["TokenPocket", "Binance", "Bybit", "XAUUSD", "MT4 / MT5"];
+    const key = "kuna_lite_v1";
+    let done = JSON.parse(localStorage.getItem(key) || "[]");
 
-    const I18N = {
-      ha: { title: "Kamporito USDT Niger Academy", hero: "Koyi USDT, P2P, Forex/XAUUSD & Fasahar Zamani" },
-      fr: { title: "Kamporito USDT Niger Academy", hero: "Maîtrisez USDT, P2P, Forex/XAUUSD & Outils Numériques" },
-      ar: { title: "أكاديمية كامبوريتو USDT النيجر", hero: "تعلّم USDT وP2P والفوركس/الذهب والأدوات الرقمية" },
-      en: { title: "Kamporito USDT Niger Academy", hero: "Learn USDT, P2P, Forex/XAUUSD & Digital Tools" }
-    };
-
-    const STORAGE_KEY = "kuna_students_v1";
-    const PROGRESS_KEY = "kuna_progress_v1";
-
-    function loadStudents() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
-      catch { return []; }
-    }
-    function saveStudents(list) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-    }
-
-    function loadProgress() {
-      try { return JSON.parse(localStorage.getItem(PROGRESS_KEY) || "{}"); }
-      catch { return {}; }
-    }
-    function saveProgress(map) {
-      localStorage.setItem(PROGRESS_KEY, JSON.stringify(map));
-    }
-
-    function updateProgressUI() {
-      const progress = loadProgress();
-      const total = MODULES.length;
-      const done = MODULES.filter((_, i) => Boolean(progress[i])).length;
-      const pct = Math.round((done / total) * 100);
-      const label = `${done} / ${total} darussa an kammala (${pct}%)`;
-
-      const homeBar = document.getElementById("homeProgressBar");
-      const homeText = document.getElementById("homeProgressText");
-      const lessonsBar = document.getElementById("lessonsProgressBar");
-      const lessonsText = document.getElementById("lessonsProgressText");
-
-      if (homeBar) homeBar.style.width = pct + "%";
-      if (homeText) homeText.textContent = label;
-      if (lessonsBar) lessonsBar.style.width = pct + "%";
-      if (lessonsText) lessonsText.textContent = label;
-    }
-
-    function toggleModule(index, checked) {
-      const progress = loadProgress();
-      progress[index] = Boolean(checked);
-      saveProgress(progress);
-      renderModules();
-      updateProgressUI();
-    }
-
-    function resetProgress() {
-      if (!confirm("Kana son share dukkan ci gaban karatunka?")) return;
-      localStorage.removeItem(PROGRESS_KEY);
-      renderModules();
-      updateProgressUI();
-    }
-
-    function openTab(name, btn) {
-      document.querySelectorAll(".tab").forEach(el => el.classList.add("hidden"));
-      document.getElementById("tab-" + name).classList.remove("hidden");
-      document.querySelectorAll("nav.bottom button").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-    }
-
-    function renderModules() {
-      const grid = document.getElementById("modulesGrid");
-      const progress = loadProgress();
-      grid.innerHTML = MODULES.map(([name, desc], i) => {
-        const isDone = Boolean(progress[i]);
-        return `
-        <div class="module ${isDone ? "completed" : ""}">
-          <h4>${i + 1}. ${name}</h4>
-          <p>${desc}</p>
-          <label class="check-row">
-            <input type="checkbox" ${isDone ? "checked" : ""} onchange="toggleModule(${i}, this.checked)" />
-            <span>${isDone ? "An kammala (Completed)" : "Sanya a matsayin an kammala"}</span>
-          </label>
-          <button onclick="askPreset('${name}')">Tambayi AI kan ${name}</button>
-        </div>`;
-      }).join("");
-    }
-
-    function copyAddr() {
-      const addr = document.getElementById("usdtAddr").textContent.trim();
-      navigator.clipboard?.writeText(addr);
-      alert("An kwafi adireshin BEP-20: " + addr);
-    }
-
-    function updateReferralStats() {
-      const students = loadStudents();
-      const me = students[students.length - 1];
-      const code = (me?.phone || "KUNA-USER").replace(/\s+/g, "");
-      const link = `${location.origin}${location.pathname}?ref=${encodeURIComponent(code)}`;
-      document.getElementById("myRefLink").textContent = link;
-      const refs = students.filter(s => s.ref && s.ref === code).length;
-      document.getElementById("myPoints").textContent = refs;
-      document.getElementById("myBonus").textContent = (refs * 1000).toLocaleString() + " FCFA";
-    }
-
-    function submitRegistration() {
-      const name = document.getElementById("regName").value.trim();
-      const phone = document.getElementById("regPhone").value.trim();
-      const code = document.getElementById("regCode").value.trim();
-      const ref = document.getElementById("regRef").value.trim();
-      const method = document.getElementById("regMethod").value;
-      const proof = document.getElementById("regProof").value.trim();
-
-      if (!name || !phone) {
-        document.getElementById("regStatus").textContent = "Don Allah cika suna da lambar waya.";
-        return;
-      }
-
-      const students = loadStudents();
-      students.push({
-        name, phone, code, ref, method, proof,
-        points: 1,
-        status: "Pending",
-        date: new Date().toISOString().slice(0, 10)
+    function render() {
+      const box = document.getElementById("modules");
+      box.innerHTML = "";
+      list.forEach((m, i) => {
+        const checked = done.includes(i) ? "checked" : "";
+        box.innerHTML += `<label><input type="checkbox" ${checked} onchange="toggle(${i})"> ${m}</label>`;
       });
-      saveStudents(students);
-      updateReferralStats();
-
-      const text = encodeURIComponent(
-        `Rijistar KUNA Academy:\nSuna: ${name}\nWaya: ${phone}\nAccess: ${code || "-"}\nRef: ${ref || "-"}\nBiya: ${method}\nTabbaci: ${proof || "-"}`
-      );
-      document.getElementById("regStatus").textContent = "An adana rijistarka! Ana buɗe WhatsApp...";
-      window.open(`https://wa.me/22789138178?text=${text}`, "_blank");
+      const p = Math.round((done.length / list.length) * 100);
+      document.getElementById("pct").textContent = p + "%";
+      document.getElementById("fill").style.width = p + "%";
     }
 
-    function askPreset(topic) {
-      openTab("ai", document.querySelectorAll("nav.bottom button")[3]);
-      document.getElementById("aiInput").value = `Menene muhimmin abin da ɗalibi zai sani game da ${topic}?`;
-      askAI();
+    function toggle(i) {
+      done = done.includes(i) ? done.filter(x => x !== i) : [...done, i];
+      localStorage.setItem(key, JSON.stringify(done));
+      render();
     }
 
-    function aiReply(q) {
-      const s = q.toLowerCase();
-      if (s.includes("biya") || s.includes("10,000") || s.includes("usdt") || s.includes("bep")) {
-        return "Kudin rijista shine 10,000 FCFA (MyNita, Amanata, Wave) ko $16 USDT ta hanyar BEP-20: 0x7F26334f588cBE22C4212C0F27F23dC8078b88cb. Aika screenshot zuwa 89138178 ko 84970557.";
-      }
-      if (s.includes("gayyata") || s.includes("referral") || s.includes("maki")) {
-        return "Kowane ɗalibi da ka gayyata yana ba ka 1 maki da kuma 10% na lada bayan tabbatar da rijistarsa.";
-      }
-      if (s.includes("zango") || s.includes("term") || s.includes("jarabawa")) {
-        return "Makarantar tana da zango 3 na watanni 3-3, tare da jarabawa a ƙarshen kowane zango, hutun wata 1, da kyautar ɗalibai 10 na farko.";
-      }
-      if (s.includes("p2p")) {
-        return "A P2P, ka tabbatar da tsaro: kar a saki USDT sai ka tabbatar da kuɗi ya shiga asusunka (MyNita/Amanata/Banki), kuma ka yi KYC kafin ciniki.";
-      }
-      return "Na fahimci tambayarka kan KUNA. Domin cikakken jagora kan darussa 11 ko rijista, duba shafin Darussa ko tuntuɓi 89138178 / 84970557.";
+    function sendWA() {
+      const n = document.getElementById("name").value.trim();
+      const pay = document.getElementById("pay").value;
+      if (!n) return alert("Rubuta sunanka");
+      const msg = encodeURIComponent(`Assalamu alaikum, rajistar KUNA: ${n} | Biya: ${pay}`);
+      window.open(`https://wa.me/22789138178?text=${msg}`, "_blank");
     }
+    render();
+  </script>
+</body>
+</html>
 
-    function askAI() {
-      const inp = document.getElementById("aiInput");
-      const q = inp.value.trim();
-      if (!q) return;
-      const box = document.getElementById("chatBox");
-      box.innerHTML += `<div class="msg user">${escapeHtml(q)}</div>`;
-      box.innerHTML += `<div class="msg ai">${escapeHtml(aiReply(q))}</div>`;
-      inp.value = "";
-      box.scrollTop = box.scrollHeight;
-    }
-
-    function unlockAdmin() {
-      const pin = document.getElementById("adminPin").value.trim();
-      if (pin !== "2027") {
-        alert("PIN ɗin bai yi daidai ba.");
-        return;
-      }
-      const students = loadStudents();
-      const body = document.getElementById("studentsBody");
-      body.innerHTML = students.map((s, i) => `
-        <tr>
-          <td>${escapeHtml(s.name)}</td>
-          <td>${escapeHtml(s.phone)}</td>
-          <td>${escapeHtml(s.method)}</td>
-          <td>${escapeHtml(s.ref || "-")}</td>
-          <td>${s.points || 1}</td>
-          <td>
-            <button onclick="approveStudent(${i})">${s.status === "Approved" ? "Approved" 
